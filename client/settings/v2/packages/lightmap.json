@@ -1,0 +1,15 @@
+{
+  "__version__": "1.0.4",
+  "latestLightmapResultMap": {
+    "0a8sO5xRxPipQCPhTGXiEK": {
+      "results": [
+        "ddb5f2fc-5fb8-4444-b167-1ac2a450069a"
+      ],
+      "dir": "G:\\cocos_project\\moba\\Src\\Client\\assets\\light_map\\LightFX"
+    },
+    "54b24f66-63c8-432f-bfe1-bb045799b729": {
+      "results": [],
+      "dir": "G:\\cocos_project\\moba\\Src\\Client\\assets\\light_map\\LightFX"
+    }
+  }
+}

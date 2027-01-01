@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb;clientpb";
+
+import "client/common.proto";
+import "client/error.proto";
+
+// 关注或取消关注指定玩家请求
+message FollowOpReq {
+  int64 targetPlayerId = 1; // 目标玩家 ID
+  bool isFollow = 2;        // true=关注, false=取消关注
+}
+message FollowOpResp {
+  ErrorCode code = 1;
+  int64 targetPlayerId = 2;
+  bool isFollow = 3;
+}
+
+// 查询我的关注列表请求（按状态筛选：直播中/在线/离线）
+message FollowListReq {
+  QueryUserState queryState = 1; // 筛选状态
+}
+message FollowListResp {
+  ErrorCode code = 1;
+  repeated PlayerProfile follows = 2; // 关注玩家列表（含实时在线/对局状态、实时比分与人数）
+}
+
+// 按昵称模糊搜索玩家请求（用于邀请好友组队或关注）
+message PlayerSearchReq {
+  string nickname = 1; // 昵称关键词
+}
+message PlayerSearchResp {
+  ErrorCode code = 1;
+  repeated RoomMember members = 2; // 匹配到的在线/注册玩家列表
+}
+
+// 批量查询指定玩家在线/离线状态请求
+message UserStatusQueryReq {
+  repeated int64 playerIds = 1; // 待查询玩家 ID 列表
+}
+message UserStatusQueryResp {
+  ErrorCode code = 1;
+  repeated bool onlineFlags = 2; // 按输入顺序对应的在线状态
+}
+
+// 统一聊天发送请求（综合 / 私聊 / 组队房 / 战斗内 / 直播弹幕）
+message ChatSendReq {
+  ChatMessage chatMessage = 1;
+}
+message ChatSendResp {
+  ErrorCode code = 1;
+}
+
+// 关注对象上下线状态变更推送
+message UserStatusChangePush {
+  repeated UserStatusChangeItem changes = 1;
+}
+
+// 多频道聊天消息推送（合并原 Game.ChatResponse 与 Battle.ChatResponse）
+message ChatMsgPush {
+  repeated ChatMessage compMessages = 1;    // 综合频道消息
+  repeated ChatMessage privateMessages = 2; // 私聊频道消息
+  repeated ChatMessage roomMessages = 3;    // 房间/战内/直播弹幕频道消息
+}
+
+////////// 社交辅助结构 //////////
+
+message UserStatusChangeItem {
+  int64 playerId = 1;
+  bool online = 2;
+  UserStatus userStatus = 3;
+}

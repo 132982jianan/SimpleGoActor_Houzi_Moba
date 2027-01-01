@@ -1,0 +1,78 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "1abc55f1-756b-4da1-bf15-605e87280a83",
+  "files": [],
+  "subMetas": {
+    "45562": {
+      "importer": "gltf-scene",
+      "uuid": "1abc55f1-756b-4da1-bf15-605e87280a83@45562",
+      "displayName": "",
+      "id": "45562",
+      "name": "cjz_shizipian02.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c996f": {
+      "importer": "gltf-mesh",
+      "uuid": "1abc55f1-756b-4da1-bf15-605e87280a83@c996f",
+      "displayName": "",
+      "id": "c996f",
+      "name": "cjz_shizipian02.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 8
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "1abc55f1-756b-4da1-bf15-605e87280a83@c996f"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "1abc55f1-756b-4da1-bf15-605e87280a83@45562"
+      ]
+    }
+  }
+}

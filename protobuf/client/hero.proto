@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb;clientpb";
+
+import "client/common.proto";
+import "client/error.proto";
+
+// 解锁英雄请求（消耗 CharacterDefine.UnlockCoin 金币）
+message HeroUnlockReq {
+  int32 heroId = 1; // 英雄配置 ID
+}
+message HeroUnlockResp {
+  ErrorCode code = 1;
+  int32 heroId = 2;  // 新解锁的英雄配置 ID
+  HeroInfo hero = 3; // 新解锁英雄初始属性快照
+}
+
+// 切换当前出战英雄请求
+message HeroSwitchReq {
+  int32 heroId = 1; // 目标已解锁英雄配置 ID
+}
+message HeroSwitchResp {
+  ErrorCode code = 1;
+  HeroInfo hero = 2; // 切换后的出战英雄完整属性
+}
+
+// 查看自己或指定玩家的英雄详情请求
+message HeroDetailReq {
+  int64 targetPlayerId = 1; // 目标玩家 ID（0 表示查自己）
+  int32 heroId = 2;         // 英雄配置 ID（0 表示查目标当前出战英雄）
+}
+message HeroDetailResp {
+  ErrorCode code = 1;
+  PlayerProfile profile = 2; // 目标玩家档案（selectedHero 为所查英雄详情）
+}
+
+// 英雄 8 维属性强化请求（消耗对应宝石，可选消耗魔符防强化失败降点）
+message HeroAttrPromoteReq {
+  int32 itemId = 1;             // 消耗的宝石道具 ID
+  bool useMofu = 2;             // 是否使用魔符保护
+  AttrPromoteType attrType = 3; // 强化属性维度（攻/防/血/暴/复/速/CD/回血）
+}
+message HeroAttrPromoteResp {
+  ErrorCode code = 1;
+  bool promoteSuccess = 2; // 本次强化是否成功
+  int32 spot = 3;          // 强化后该维度点数
+  float attrValue = 4;     // 强化后该维度属性值
+  HeroInfo hero = 5;       // 强化后最新英雄全量属性与战力
+}

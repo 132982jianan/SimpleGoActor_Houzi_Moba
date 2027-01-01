@@ -1,0 +1,101 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "2b2a8e10-c77b-483b-a93d-d18162d47906",
+  "files": [
+    "__original-animation-0.bin"
+  ],
+  "subMetas": {
+    "1e176": {
+      "importer": "gltf-animation",
+      "uuid": "2b2a8e10-c77b-483b-a93d-d18162d47906@1e176",
+      "displayName": "",
+      "id": "1e176",
+      "name": "M1001_Death.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 0,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 1.0833333730697632
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "54aa5": {
+      "importer": "gltf-scene",
+      "uuid": "2b2a8e10-c77b-483b-a93d-d18162d47906@54aa5",
+      "displayName": "",
+      "id": "54aa5",
+      "name": "M1001_Death.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "legacyFbxImporter": true,
+    "animationImportSettings": [
+      {
+        "name": "M1001_Death",
+        "duration": 1.0833333730697632,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "M1001_Death",
+            "from": 0,
+            "to": 1.0833333730697632,
+            "wrapMode": 0,
+            "previousId": "1e176"
+          }
+        ]
+      }
+    ],
+    "assetFinder": {
+      "meshes": [],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "2b2a8e10-c77b-483b-a93d-d18162d47906@54aa5"
+      ]
+    },
+    "fbx": {
+      "smartMaterialEnabled": false,
+      "matchMeshNames": false
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    }
+  }
+}

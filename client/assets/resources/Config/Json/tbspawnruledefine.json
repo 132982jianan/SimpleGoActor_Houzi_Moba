@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "spawnId": 1,
+    "spawnMonId": 1001,
+    "isSpawnPeriod": false,
+    "spawnPeriod": 60
+  },
+  {
+    "id": 2,
+    "spawnId": 1,
+    "spawnMonId": 1002,
+    "isSpawnPeriod": false,
+    "spawnPeriod": 120
+  },
+  {
+    "id": 3,
+    "spawnId": 1,
+    "spawnMonId": 1003,
+    "isSpawnPeriod": false,
+    "spawnPeriod": 120
+  },
+  {
+    "id": 4,
+    "spawnId": 1,
+    "spawnMonId": 1005,
+    "isSpawnPeriod": false,
+    "spawnPeriod": 120
+  },
+  {
+    "id": 5,
+    "spawnId": 1,
+    "spawnMonId": 1004,
+    "isSpawnPeriod": false,
+    "spawnPeriod": 120
+  },
+  {
+    "id": 6,
+    "spawnId": 2,
+    "spawnMonId": 2001,
+    "isSpawnPeriod": true,
+    "spawnPeriod": 60
+  },
+  {
+    "id": 7,
+    "spawnId": 3,
+    "spawnMonId": 2002,
+    "isSpawnPeriod": true,
+    "spawnPeriod": 60
+  },
+  {
+    "id": 8,
+    "spawnId": 4,
+    "spawnMonId": 2003,
+    "isSpawnPeriod": true,
+    "spawnPeriod": 60
+  },
+  {
+    "id": 9,
+    "spawnId": 5,
+    "spawnMonId": 2004,
+    "isSpawnPeriod": true,
+    "spawnPeriod": 60
+  },
+  {
+    "id": 10,
+    "spawnId": 6,
+    "spawnMonId": 3003,
+    "isSpawnPeriod": false,
+    "spawnPeriod": 0
+  },
+  {
+    "id": 11,
+    "spawnId": 7,
+    "spawnMonId": 3004,
+    "isSpawnPeriod": false,
+    "spawnPeriod": 0
+  },
+  {
+    "id": 12,
+    "spawnId": 8,
+    "spawnMonId": 4004,
+    "isSpawnPeriod": true,
+    "spawnPeriod": 5
+  }
+]

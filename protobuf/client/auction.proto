@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb;clientpb";
+
+import "client/common.proto";
+import "client/error.proto";
+
+// 挂拍上架道具请求（从背包托管 count 个道具至全服拍卖行，12 小时有效期）
+message AuctionListItemReq {
+  int32 itemId = 1; // 道具配置 ID
+  int32 price = 2;  // 起拍底价（不得低于 ItemDefine.SellPrice）
+  int32 count = 3;  // 挂拍数量
+}
+message AuctionListItemResp {
+  ErrorCode code = 1;
+  AuctionItemInfo item = 2; // 上架成功后的拍品信息
+}
+
+// 拍卖行竞价出价请求（成功后原子退还前一位出价者金币）
+message AuctionBidReq {
+  int64 auctionId = 1; // 拍卖单 ID
+  int32 price = 2;     // 出价金币数（须严格高于底价/当前现价）
+}
+message AuctionBidResp {
+  ErrorCode code = 1;
+  AuctionItemInfo item = 2; // 出价后的拍品最新信息
+  int64 newCoin = 3;        // 扣款后最新金币余额
+}
+
+// 查询当前全服拍卖行在拍列表请求
+message AuctionQueryListReq {
+}
+message AuctionQueryListResp {
+  ErrorCode code = 1;
+  repeated AuctionItemInfo items = 2;
+}

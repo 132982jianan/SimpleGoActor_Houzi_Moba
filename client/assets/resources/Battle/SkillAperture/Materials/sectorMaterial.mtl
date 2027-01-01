@@ -1,0 +1,48 @@
+{
+  "__type__": "cc.Material",
+  "_name": "",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "2e577a4f-4605-481f-9e09-b45a22c59bd7",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {}
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "mainTexture": {
+        "__uuid__": "2747fe8a-6262-46b8-81a1-8c0cb8699e7e@6c48a",
+        "__expectedType__": "cc.Texture2D"
+      },
+      "mainColor": {
+        "__type__": "cc.Color",
+        "r": 0,
+        "g": 255,
+        "b": 255,
+        "a": 255
+      },
+      "intensity": 1.7,
+      "sector": 1,
+      "angle": 240,
+      "outline": 2.1,
+      "outlineAlpha": 0.7,
+      "flowFade": 0,
+      "duration": 0
+    }
+  ]
+}

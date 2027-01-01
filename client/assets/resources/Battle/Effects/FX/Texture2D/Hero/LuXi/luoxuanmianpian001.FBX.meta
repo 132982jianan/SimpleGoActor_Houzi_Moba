@@ -1,0 +1,78 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "2b70daaa-dc9e-4f62-a0e2-e9292456e256",
+  "files": [],
+  "subMetas": {
+    "225ad": {
+      "importer": "gltf-mesh",
+      "uuid": "2b70daaa-dc9e-4f62-a0e2-e9292456e256@225ad",
+      "displayName": "",
+      "id": "225ad",
+      "name": "luoxuanmianpian001.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 256
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "65b7c": {
+      "importer": "gltf-scene",
+      "uuid": "2b70daaa-dc9e-4f62-a0e2-e9292456e256@65b7c",
+      "displayName": "",
+      "id": "65b7c",
+      "name": "luoxuanmianpian001.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "2b70daaa-dc9e-4f62-a0e2-e9292456e256@225ad"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "2b70daaa-dc9e-4f62-a0e2-e9292456e256@65b7c"
+      ]
+    }
+  }
+}

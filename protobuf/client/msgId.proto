@@ -1,0 +1,134 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb;clientpb";
+
+// 客户端消息ID定义：Req 为奇数，Resp 和 Push 为偶数
+enum MsgId {
+  MSG_ID_NONE = 0; // 占位值
+
+  // ==================== 1. 基础心跳、登录与玩家档案（101 - 149） ====================
+  HEART_REQ = 101;            // 心跳请求（客户端每 5 秒发送一次）
+  HEART_RESP = 102;           // 心跳响应（返回服务端逻辑时间与直播观看粉丝数）
+  PLAYER_LOGIN_REQ = 103;     // 角色登录请求（Portal 账号直登签发 Token 后接入，新号自动建档）
+  PLAYER_LOGIN_RESP = 104;    // 角色登录响应（返回玩家全量初始数据、活动进度、活跃榜前10与断线重连房号）
+  UPDATE_PROFILE_REQ = 105;   // 修改昵称/头像/性别请求
+  UPDATE_PROFILE_RESP = 106;  // 修改昵称/头像/性别响应
+
+  STATUS_NOTIFY_PUSH = 130;   // 玩家金币/经验/等级/道具/活跃值增量变更推送
+  TIPS_PUSH = 132;            // 系统提示/跑马灯/拍卖成交等全局提示推送
+  ACCOUNT_KICKED_PUSH = 134;  // 账号被跨节点顶号/封禁/停服踢下线推送
+  CLOCK_SYNC_PUSH = 136;      // 分布式逻辑时钟同步推送
+
+  // ==================== 2. 英雄与 8 维属性强化（201 - 249） ====================
+  HERO_UNLOCK_REQ = 201;       // 解锁英雄请求（消耗金币）
+  HERO_UNLOCK_RESP = 202;      // 解锁英雄响应
+  HERO_SWITCH_REQ = 203;       // 切换当前出战英雄请求
+  HERO_SWITCH_RESP = 204;      // 切换当前出战英雄响应
+  HERO_DETAIL_REQ = 205;       // 查看自己或他人英雄详情请求
+  HERO_DETAIL_RESP = 206;      // 查看英雄详情响应
+  HERO_ATTR_PROMOTE_REQ = 207; // 英雄 8 维属性强化请求（消耗宝石，可选魔符防降级）
+  HERO_ATTR_PROMOTE_RESP = 208;// 英雄 8 维属性强化响应
+
+  // ==================== 3. 商城与背包（251 - 299） ====================
+  SHOP_BUY_REQ = 251;   // 商城购买道具请求（1:1 消耗金币累加活跃值）
+  SHOP_BUY_RESP = 252;  // 商城购买道具响应
+  BAG_HANDLE_REQ = 253; // 背包道具操作请求（出售等）
+  BAG_HANDLE_RESP = 254;// 背包道具操作响应
+
+  // ==================== 4. 拍卖行系统（301 - 349） ====================
+  AUCTION_LIST_ITEM_REQ = 301;  // 道具挂拍上架请求
+  AUCTION_LIST_ITEM_RESP = 302; // 道具挂拍上架响应
+  AUCTION_BID_REQ = 303;        // 竞拍出价请求（出价高于现价自动退还前出价者金币）
+  AUCTION_BID_RESP = 304;       // 竞拍出价响应
+  AUCTION_QUERY_LIST_REQ = 305; // 获取拍卖大厅在拍列表请求
+  AUCTION_QUERY_LIST_RESP = 306;// 获取拍卖大厅在拍列表响应
+
+  // ==================== 5. 社交关注与多频道聊天（351 - 399） ====================
+  FOLLOW_OP_REQ = 351;          // 关注或取消关注玩家请求
+  FOLLOW_OP_RESP = 352;         // 关注或取消关注玩家响应
+  FOLLOW_LIST_REQ = 353;        // 按状态（直播中/在线/离线）查询关注列表请求
+  FOLLOW_LIST_RESP = 354;       // 查询关注列表响应
+  PLAYER_SEARCH_REQ = 355;      // 按昵称模糊搜索玩家请求
+  PLAYER_SEARCH_RESP = 356;     // 按昵称搜索玩家响应
+  USER_STATUS_QUERY_REQ = 357;  // 批量查询指定玩家在线/离线状态请求
+  USER_STATUS_QUERY_RESP = 358; // 批量查询玩家在线状态响应
+  CHAT_SEND_REQ = 359;          // 发送聊天请求（综合/私聊/组队房间/战斗内/直播弹幕统一入口）
+  CHAT_SEND_RESP = 360;         // 发送聊天响应
+
+  USER_STATUS_CHANGE_PUSH = 380;// 关注对象上下线状态变更推送
+  CHAT_MSG_PUSH = 382;          // 多频道聊天消息推送
+
+  // ==================== 6. 好友组队房间、3v3 匹配与断线重连（401 - 499） ====================
+  ROOM_VALIDATE_OPEN_REQ = 401;  // 校验当前是否允许开房请求
+  ROOM_VALIDATE_OPEN_RESP = 402; // 校验是否允许开房响应
+  ROOM_MY_REQ = 403;             // 获取或创建我的好友组队房间请求
+  ROOM_MY_RESP = 404;            // 获取或创建我的好友组队房间响应
+  ROOM_INVITE_REQ = 405;         // 邀请好友加入指定阵营请求
+  ROOM_INVITE_RESP = 406;        // 邀请好友请求回执
+  ROOM_INVITE_REPLY_REQ = 407;   // 被邀请者同意或拒绝邀请请求
+  ROOM_INVITE_REPLY_RESP = 408;  // 邀请回复结果响应
+  ROOM_APPLY_JOIN_REQ = 409;     // 主动申请加入指定房间请求
+  ROOM_APPLY_JOIN_RESP = 410;    // 申请入房回执
+  ROOM_APPLY_REPLY_REQ = 411;    // 房主审批同意或拒绝入房申请请求
+  ROOM_APPLY_REPLY_RESP = 412;   // 房主审批入房结果响应
+  ROOM_KICK_REQ = 413;           // 房主踢出指定成员请求
+  ROOM_KICK_RESP = 414;          // 房主踢出成员响应
+  ROOM_LEAVE_REQ = 415;          // 退出当前组队房间请求
+  ROOM_LEAVE_RESP = 416;         // 退出当前组队房间响应
+  ROOM_START_GAME_REQ = 417;     // 房主点击开始游戏请求（支持勾选是否匹配路人/补机器人）
+  ROOM_START_GAME_RESP = 418;    // 房主开始游戏响应
+  MATCH_START_REQ = 419;         // 开始单人匹配或排位匹配请求
+  MATCH_START_RESP = 420;        // 开始匹配响应
+  MATCH_CANCEL_REQ = 421;        // 取消匹配请求
+  MATCH_CANCEL_RESP = 422;       // 取消匹配响应
+  RECONNECT_BATTLE_REQ = 423;    // 断线重连恢复进行中对局请求
+  RECONNECT_BATTLE_RESP = 424;   // 断线重连恢复进行中对局响应
+
+  ROOM_STATE_PUSH = 480;         // 好友组队房间成员/阵营/状态变更推送
+  ROOM_INVITE_PUSH = 482;        // 收到好友房间邀请推送
+  ROOM_APPLY_JOIN_PUSH = 484;    // 房主收到入房申请推送
+  MATCH_SUCCESS_PUSH = 486;      // 3v3 匹配成功进入战斗加载推送
+
+  // ==================== 7. 3v3 帧同步战斗与直播观战（501 - 599） ====================
+  BATTLE_PERCENT_REQ = 501;      // 上报客户端战斗场景加载进度请求（0..100）
+  BATTLE_START_READY_REQ = 503;  // 客户端加载完毕就绪等待开战请求
+  BATTLE_FRAME_INPUT_REQ = 505;  // 上报本帧玩家操作输入请求（摇杆/普攻/技能/装备/回城）
+  BATTLE_REPAIR_FRAME_REQ = 507; // 断线重连请求分帧补帧（startFrame..endFrame）
+  BATTLE_UPLOAD_SCORE_REQ = 509; // 上报对局实时比分请求
+  BATTLE_TEAM_INFO_REQ = 511;    // 查询对局内队伍成员弹幕统计请求
+  BATTLE_TEAM_INFO_RESP = 512;   // 查询对局内队伍成员弹幕统计响应
+  BATTLE_GAME_OVER_REQ = 513;    // 上报对局结束共识结果数据请求
+  BATTLE_GAME_OVER_RESP = 514;   // 上报对局结束回执响应
+  LIVE_ENTER_REQ = 515;          // 进入指定玩家直播观战请求
+  LIVE_ENTER_RESP = 516;         // 进入直播观战响应（返回房间快照与当前帧号）
+  LIVE_LEAVE_REQ = 517;          // 退出直播观战请求
+  LIVE_LEAVE_RESP = 518;         // 退出直播观战响应
+
+  BATTLE_PERCENT_PUSH = 580;     // 广播房间内全员加载进度及是否全员加载完成推送
+  BATTLE_START_PUSH = 582;       // 广播正式开始 50ms 帧同步对战推送
+  BATTLE_FRAME_PUSH = 584;       // 50ms（20fps）定时广播当前逻辑帧全员操作输入推送
+  BATTLE_REPAIR_FRAME_PUSH = 586;// 分批补帧数据推送
+  BATTLE_SETTLE_PUSH = 588;      // 对局共识结算结果与奖励发放推送
+  LIVE_FRAME_PUSH = 590;         // 1 秒周期批量直播观战帧推送
+  LIVE_VIEWER_COUNT_PUSH = 592;  // 直播间当前观看粉丝人数变更推送
+
+  // ==================== 8. 活跃运营、三榜与历史战绩（601 - 699） ====================
+  FREE_COIN_REQ = 601;           // 每日免费领取金币请求（每日 3 档）
+  FREE_COIN_RESP = 602;          // 每日免费领取金币响应
+  SIGN_IN_REQ = 603;             // 七日签到或补签请求（支持双倍奖励）
+  SIGN_IN_RESP = 604;            // 七日签到或补签响应
+  DRAW_REQ = 605;                // 幸运抽奖请求（支持双倍奖励）
+  DRAW_RESP = 606;               // 幸运抽奖响应
+  DAILY_TASK_BOX_REQ = 607;      // 领取每日/每周活跃度宝箱请求（boxId 1..7）
+  DAILY_TASK_BOX_RESP = 608;     // 领取活跃度宝箱响应
+  SHARE_GAME_REQ = 609;          // 分享游戏推进每日任务请求
+  SHARE_GAME_RESP = 610;         // 分享游戏响应
+  RANK_LIST_REQ = 611;           // 查询排行榜请求（0活跃榜 / 1战力榜 / 2战绩榜）
+  RANK_LIST_RESP = 612;          // 查询排行榜响应（含 TopN 与我的排名）
+  HISTORY_LIST_REQ = 613;        // 查询个人历史战绩列表请求
+  HISTORY_LIST_RESP = 614;       // 查询个人历史战绩列表响应
+  HISTORY_DETAIL_REQ = 615;      // 查询单局历史战绩完整详情请求
+  HISTORY_DETAIL_RESP = 616;     // 查询单局历史战绩完整详情响应
+}

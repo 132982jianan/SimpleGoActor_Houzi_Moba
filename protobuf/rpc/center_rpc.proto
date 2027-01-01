@@ -1,0 +1,350 @@
+syntax = "proto3";
+
+package simplegoactor.rpc;
+
+option go_package = "simplegoactor/server/common/proto/rpcpb;rpcpb";
+
+// Center 全局协调与公共业务 gRPC 服务（在线路由/房间目录/3v3匹配/跳表三榜/持久化拍卖行/世界私聊/全局时钟，零 Redis）
+service CenterRpcService {
+  // ==================== 1. 全服在线路由与状态管理 ====================
+  // 玩家上线占位（如已在其他 Game 节点在线则返回旧节点信息供跨服顶号）
+  rpc RegisterOnlinePlayer(CenterRegisterOnlineAsk) returns (CenterRegisterOnlineAnswer);
+  // 玩家下线注销在线占位（带 sessionId 幂等校验）
+  rpc UnregisterOnlinePlayer(CenterUnregisterOnlineAsk) returns (CenterUnregisterOnlineAnswer);
+  // 更新在线玩家业务状态（大厅/组队/对局/直播、所在房号、实时比分等）
+  rpc UpdateOnlinePlayerStatus(CenterUpdateOnlineStatusAsk) returns (CenterUpdateOnlineStatusAnswer);
+  // 查询单个玩家在线路由
+  rpc QueryOnlinePlayer(CenterQueryOnlineAsk) returns (CenterQueryOnlineAnswer);
+  // 批量查询玩家在线状态与实时对局信息（关注列表/好友状态页用）
+  rpc BatchQueryOnlinePlayers(CenterBatchQueryOnlineAsk) returns (CenterBatchQueryOnlineAnswer);
+
+  // ==================== 2. 全局房间目录与低负载 Room 调度 ====================
+  // 申请分配全局唯一 roomId 并挑选低负载 Room 节点
+  rpc AllocRoomRoute(CenterAllocRoomAsk) returns (CenterAllocRoomAnswer);
+  // 按 roomId 查询所在 Room 节点路由
+  rpc QueryRoomRoute(CenterQueryRoomRouteAsk) returns (CenterQueryRoomRouteAnswer);
+  // 按玩家 ID 查找当前参与或正在直播的房间路由
+  rpc QueryPlayerRoomRoute(CenterQueryPlayerRoomAsk) returns (CenterQueryPlayerRoomAnswer);
+  // 房间状态/成员/比分/观战数变更异步刷新目录
+  rpc UpdateRoomMeta(CenterUpdateRoomMetaAsk) returns (CenterUpdateRoomMetaAnswer);
+  // 房间结束或解散后释放目录与负载计数
+  rpc ReleaseRoomRoute(CenterReleaseRoomRouteAsk) returns (CenterReleaseRoomRouteAnswer);
+  // Insight 后台分页查询全服活跃房间与进行中对局
+  rpc ListActiveRooms(CenterListActiveRoomsAsk) returns (CenterListActiveRoomsAnswer);
+
+  // ==================== 3. 3v3 匹配池（普通/排位/组队房 + 机器人补位） ====================
+  // 单人加入普通/排位匹配池
+  rpc MatchJoin(CenterMatchJoinAsk) returns (CenterMatchJoinAnswer);
+  // 好友组队房间整体加入房间匹配池
+  rpc MatchRoomJoin(CenterMatchRoomJoinAsk) returns (CenterMatchRoomJoinAnswer);
+  // 取消单人或房间匹配
+  rpc MatchCancel(CenterMatchCancelAsk) returns (CenterMatchCancelAnswer);
+
+  // ==================== 4. 跳表三榜（活跃榜/战力榜/战绩榜） ====================
+  // 增量更新玩家在指定榜单的排序分与展示快照
+  rpc RankUpdate(CenterRankUpdateAsk) returns (CenterRankUpdateAnswer);
+  // 查询指定榜单 TopN 与玩家自身排名
+  rpc RankQuery(CenterRankQueryAsk) returns (CenterRankQueryAnswer);
+
+  // ==================== 5. 持久化拍卖大厅 ====================
+  // 上架拍品（已由 PlayerActor 扣除背包道具）
+  rpc AuctionCreate(CenterAuctionCreateAsk) returns (CenterAuctionCreateAnswer);
+  // 竞价出价（通过后由 Center 异步退还前出价者金币）
+  rpc AuctionBid(CenterAuctionBidAsk) returns (CenterAuctionBidAnswer);
+  // 获取当前全服在拍列表
+  rpc AuctionList(CenterAuctionListAsk) returns (CenterAuctionListAnswer);
+  // Insight 管理员强制下架拍品并原路退回道具与出价
+  rpc AuctionAdminCancel(CenterAuctionAdminCancelAsk) returns (CenterAuctionAdminCancelAnswer);
+
+  // ==================== 6. 全服综合聊天与跨 Game 私聊 ====================
+  // 发送综合或私聊消息
+  rpc SendWorldChat(CenterSendWorldChatAsk) returns (CenterSendWorldChatAnswer);
+
+  // ==================== 7. 分布式逻辑时钟 ====================
+  rpc SyncClockAdvance(CenterSyncClockAdvanceAsk) returns (CenterSyncClockAdvanceAnswer);
+  rpc GetClockOffset(CenterGetClockOffsetAsk) returns (CenterGetClockOffsetAnswer);
+}
+
+// ==================== 在线路由消息 ====================
+
+message CenterRegisterOnlineAsk {
+  string accountKey = 1;
+  int64 playerId = 2;
+  int32 gameNodeId = 3;
+  int64 sessionId = 4;
+  string nickname = 5;
+  string avatar = 6;
+  int32 heroId = 7;
+}
+message CenterRegisterOnlineAnswer {
+  bool ok = 1;
+  bool hadOldSession = 2;
+  int32 oldGameNodeId = 3;
+  int64 oldSessionId = 4;
+  int64 oldPlayerId = 5;
+}
+
+message CenterUnregisterOnlineAsk {
+  string accountKey = 1;
+  int64 playerId = 2;
+  int32 gameNodeId = 3;
+  int64 sessionId = 4;
+}
+message CenterUnregisterOnlineAnswer {
+  bool ok = 1;
+}
+
+message CenterUpdateOnlineStatusAsk {
+  int64 playerId = 1;
+  int32 userStatus = 2; // clientpb.UserStatus
+  int64 roomId = 3;
+  int32 roomNodeId = 4;
+  string scoreText = 5;
+  int32 roomNum = 6;
+  string nickname = 7;
+  string avatar = 8;
+  int32 heroId = 9;
+}
+message CenterUpdateOnlineStatusAnswer {
+  bool ok = 1;
+}
+
+message CenterQueryOnlineAsk {
+  int64 playerId = 1;
+  string accountKey = 2;
+}
+message CenterQueryOnlineAnswer {
+  bool online = 1;
+  int64 playerId = 2;
+  string accountKey = 3;
+  int32 gameNodeId = 4;
+  int64 sessionId = 5;
+  int32 userStatus = 6;
+  int64 roomId = 7;
+  int32 roomNodeId = 8;
+  string nickname = 9;
+  string avatar = 10;
+  int32 heroId = 11;
+  string scoreText = 12;
+  int32 roomNum = 13;
+}
+
+message CenterBatchQueryOnlineAsk {
+  repeated int64 playerIds = 1;
+}
+message CenterBatchQueryOnlineAnswer {
+  repeated CenterQueryOnlineAnswer items = 1;
+}
+
+// ==================== 房间目录消息 ====================
+
+message CenterAllocRoomAsk {
+  int64 ownerId = 1;
+  int32 matchType = 2; // clientpb.MatchType
+}
+message CenterAllocRoomAnswer {
+  bool ok = 1;
+  int32 errorCode = 2;
+  int64 roomId = 3;
+  string roomUuid = 4;
+  int32 roomNodeId = 5;
+}
+
+message CenterQueryRoomRouteAsk {
+  int64 roomId = 1;
+}
+message CenterQueryRoomRouteAnswer {
+  bool found = 1;
+  int64 roomId = 2;
+  string roomUuid = 3;
+  int32 roomNodeId = 4;
+  int32 roomStatus = 5;
+}
+
+message CenterQueryPlayerRoomAsk {
+  int64 playerId = 1;
+}
+message CenterQueryPlayerRoomAnswer {
+  bool found = 1;
+  int64 roomId = 2;
+  string roomUuid = 3;
+  int32 roomNodeId = 4;
+  int32 roomStatus = 5;
+}
+
+message CenterUpdateRoomMetaAsk {
+  int64 roomId = 1;
+  string roomUuid = 2;
+  int64 ownerId = 3;
+  int32 matchType = 4;
+  int32 roomStatus = 5;
+  int32 memberCount = 6;
+  int32 spectatorCount = 7;
+  int32 currentFrame = 8;
+  string scoreText = 9;
+  repeated int64 memberPlayerIds = 10;
+}
+message CenterUpdateRoomMetaAnswer {
+  bool ok = 1;
+}
+
+message CenterReleaseRoomRouteAsk {
+  int64 roomId = 1;
+  string roomUuid = 2;
+  int32 roomNodeId = 3;
+}
+message CenterReleaseRoomRouteAnswer {
+  bool ok = 1;
+}
+
+message CenterListActiveRoomsAsk {
+  int32 page = 1;
+  int32 pageSize = 2;
+  int64 roomId = 3;
+  int32 roomStatus = 4; // -1 表示全部
+}
+message CenterListActiveRoomsAnswer {
+  int32 total = 1;
+  repeated ActiveMobaRoomItem items = 2;
+}
+
+message ActiveMobaRoomItem {
+  int64 roomId = 1;
+  string roomUuid = 2;
+  int32 roomNodeId = 3;
+  int64 ownerId = 4;
+  int32 matchType = 5;
+  int32 roomStatus = 6;
+  int32 memberCount = 7;
+  int32 spectatorCount = 8;
+  int32 currentFrame = 9;
+  string scoreText = 10;
+  int64 createdAtMs = 11;
+}
+
+// ==================== 3v3 匹配消息 ====================
+
+message CenterMatchJoinAsk {
+  int32 matchType = 1;       // 0普通 / 1排位
+  int64 playerId = 2;
+  int32 gameNodeId = 3;
+  int32 heroPower = 4;       // 用于人数 >3 时的战力均衡分队
+  bytes roomMemberRaw = 5;   // 序列化 clientpb.RoomMember
+}
+message CenterMatchJoinAnswer {
+  int32 errorCode = 1;
+}
+
+message CenterMatchRoomJoinAsk {
+  int64 roomId = 1;
+  int32 roomNodeId = 2;
+  int32 matchType = 3;
+  bool isMatchOther = 4;
+  repeated bytes myTeamRaw = 5;
+  repeated bytes enemyTeamRaw = 6;
+}
+message CenterMatchRoomJoinAnswer {
+  int32 errorCode = 1;
+}
+
+message CenterMatchCancelAsk {
+  int64 playerId = 1;
+  int64 roomId = 2;
+}
+message CenterMatchCancelAnswer {
+  int32 errorCode = 1;
+}
+
+// ==================== 排行榜消息 ====================
+
+message CenterRankUpdateAsk {
+  int32 rankType = 1;        // clientpb.RankType
+  int64 playerId = 2;
+  int64 sortScore = 3;       // 跳表主排序分
+  bytes rankEntryRaw = 4;    // 序列化 clientpb.RankUserEntry
+}
+message CenterRankUpdateAnswer {
+  bool ok = 1;
+}
+
+message CenterRankQueryAsk {
+  int32 rankType = 1;
+  int64 playerId = 2;
+  int32 limit = 3;
+}
+message CenterRankQueryAnswer {
+  int32 errorCode = 1;
+  int32 myRanking = 2;
+  repeated bytes rankEntriesRaw = 3; // 序列化 clientpb.RankUserEntry
+}
+
+// ==================== 拍卖行消息 ====================
+
+message CenterAuctionCreateAsk {
+  int64 sellerId = 1;
+  string sellerNickname = 2;
+  int32 itemId = 3;
+  int32 count = 4;
+  int32 biddingPrice = 5;
+}
+message CenterAuctionCreateAnswer {
+  int32 errorCode = 1;
+  bytes auctionItemRaw = 2; // 序列化 clientpb.AuctionItemInfo
+}
+
+message CenterAuctionBidAsk {
+  int64 auctionId = 1;
+  int64 bidderId = 2;
+  string bidderNickname = 3;
+  int32 price = 4;
+}
+message CenterAuctionBidAnswer {
+  int32 errorCode = 1;
+  bytes auctionItemRaw = 2;
+}
+
+message CenterAuctionListAsk {
+}
+message CenterAuctionListAnswer {
+  int32 errorCode = 1;
+  repeated bytes auctionItemsRaw = 2;
+}
+
+message CenterAuctionAdminCancelAsk {
+  int64 auctionId = 1;
+  string operator = 2;
+  string reason = 3;
+}
+message CenterAuctionAdminCancelAnswer {
+  bool ok = 1;
+  string message = 2;
+}
+
+// ==================== 综合/私聊消息 ====================
+
+message CenterSendWorldChatAsk {
+  int64 fromPlayerId = 1;
+  bytes chatMessageRaw = 2; // 序列化 clientpb.ChatMessage
+}
+message CenterSendWorldChatAnswer {
+  int32 errorCode = 1;
+}
+
+// ==================== 分布式逻辑时钟消息 ====================
+
+message CenterSyncClockAdvanceAsk {
+  int64 deltaMs = 1;
+  bool resetZero = 2;
+}
+message CenterSyncClockAdvanceAnswer {
+  bool ok = 1;
+  int64 offsetMs = 2;
+  int64 serverTimeMs = 3;
+}
+
+message CenterGetClockOffsetAsk {
+}
+message CenterGetClockOffsetAnswer {
+  int64 offsetMs = 1;
+  int64 serverTimeMs = 2;
+}

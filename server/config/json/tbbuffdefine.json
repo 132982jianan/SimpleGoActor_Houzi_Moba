@@ -1,0 +1,197 @@
+[
+  {
+    "id": 1,
+    "name": "1秒眩晕",
+    "description": "1秒眩晕"
+  },
+  {
+    "id": 2,
+    "name": "英勇",
+    "description": "防御力增加50%"
+  },
+  {
+    "id": 3,
+    "name": "破甲",
+    "description": "防御力降低50%"
+  },
+  {
+    "id": 4,
+    "name": "麒麟血",
+    "description": "提高10%攻击，持续1分钟"
+  },
+  {
+    "id": 5,
+    "name": "巨龙之心",
+    "description": "提高20%攻击，持续1分钟"
+  },
+  {
+    "id": 6,
+    "name": "护盾",
+    "description": "提高20%防御，持续1分钟"
+  },
+  {
+    "id": 7,
+    "name": "风火轮",
+    "description": "提高20%移动速度，持续1分钟"
+  },
+  {
+    "id": 8,
+    "name": "刺灵药",
+    "description": "降低20%cd时间，持续1分钟"
+  },
+  {
+    "id": 9,
+    "name": "神兵饭团",
+    "description": "竞技中使用立即恢复满血量，并提高20%血量，持续1分钟。"
+  },
+  {
+    "id": 10,
+    "name": "浓情蜜",
+    "description": "竞技中使用立即恢复10%的血量"
+  },
+  {
+    "id": 11,
+    "name": "1秒击飞",
+    "description": "1秒击飞"
+  },
+  {
+    "id": 12,
+    "name": "0.5秒位移",
+    "description": "0.5秒位移"
+  },
+  {
+    "id": 13,
+    "name": "6秒闪避",
+    "description": "6秒闪避"
+  },
+  {
+    "id": 14,
+    "name": "闪现",
+    "description": "闪现"
+  },
+  {
+    "id": 15,
+    "name": "1.3秒无敌",
+    "description": "1.3秒无敌"
+  },
+  {
+    "id": 16,
+    "name": "2秒减速",
+    "description": "2秒减速"
+  },
+  {
+    "id": 17,
+    "name": "4秒移动速度提升50%",
+    "description": "4秒速度提升50%"
+  },
+  {
+    "id": 18,
+    "name": "4秒隐身",
+    "description": "4秒隐身"
+  },
+  {
+    "id": 19,
+    "name": "5%概率石化1s",
+    "description": "5%概率石化1s"
+  },
+  {
+    "id": 20,
+    "name": "50%概率石化1s",
+    "description": "50%概率石化1s"
+  },
+  {
+    "id": 21,
+    "name": "生命每秒恢复2%持续7秒",
+    "description": "生命每秒恢复2%持续7秒"
+  },
+  {
+    "id": 22,
+    "name": "魔猴弹跳位移",
+    "description": "魔猴弹跳位移"
+  },
+  {
+    "id": 23,
+    "name": "6秒移动速度增加30%",
+    "description": "6秒移动速度增加30%"
+  },
+  {
+    "id": 24,
+    "name": "提升50%攻击速度持续5秒",
+    "description": "提升50%攻击速度持续5秒"
+  },
+  {
+    "id": 25,
+    "name": "10%吸血持续5秒",
+    "description": "10%吸血持续5秒"
+  },
+  {
+    "id": 26,
+    "name": "1秒击退",
+    "description": "1秒击退"
+  },
+  {
+    "id": 27,
+    "name": "恢复造成伤害的20%",
+    "description": "恢复造成伤害的20%"
+  },
+  {
+    "id": 28,
+    "name": "恶魔之手",
+    "description": "竞技中使用提高20%攻击速度，持续1分钟。"
+  },
+  {
+    "id": 29,
+    "name": "3秒减速",
+    "description": "3秒减速"
+  },
+  {
+    "id": 30,
+    "name": "1.5秒冰冻",
+    "description": "1.5秒冰冻"
+  },
+  {
+    "id": 31,
+    "name": "30%概率冰冻1s否则减速2s",
+    "description": "30%概率冰冻1s否则减速2s"
+  },
+  {
+    "id": 32,
+    "name": "降低30%治疗效果",
+    "description": "降低30%治疗效果"
+  },
+  {
+    "id": 33,
+    "name": "1.5秒眩晕",
+    "description": "1.5秒眩晕"
+  },
+  {
+    "id": 34,
+    "name": "2秒减速",
+    "description": "2秒减速"
+  },
+  {
+    "id": 35,
+    "name": "70%减伤",
+    "description": "70%减伤"
+  },
+  {
+    "id": 36,
+    "name": "2秒眩晕",
+    "description": "2秒眩晕"
+  },
+  {
+    "id": 37,
+    "name": "5秒回城",
+    "description": "5秒回城"
+  },
+  {
+    "id": 38,
+    "name": "ai自动",
+    "description": "ai自动"
+  },
+  {
+    "id": 39,
+    "name": "死亡是防御塔、龙，攻击方全队攻击提高10%",
+    "description": "死亡是防御塔、龙，攻击方全队攻击提高10%"
+  }
+]

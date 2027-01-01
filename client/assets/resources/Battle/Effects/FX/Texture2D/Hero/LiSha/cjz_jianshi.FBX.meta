@@ -1,0 +1,146 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "61d4b8d8-b9a8-49b7-bb68-40b069995de3",
+  "files": [],
+  "subMetas": {
+    "a5170": {
+      "importer": "gltf-mesh",
+      "uuid": "61d4b8d8-b9a8-49b7-bb68-40b069995de3@a5170",
+      "displayName": "",
+      "id": "a5170",
+      "name": "cjz_jianshi.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 56
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a7257": {
+      "importer": "gltf-embeded-image",
+      "uuid": "61d4b8d8-b9a8-49b7-bb68-40b069995de3@a7257",
+      "displayName": "",
+      "id": "a7257",
+      "name": "Map #3.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "6b9e5": {
+      "importer": "texture",
+      "uuid": "61d4b8d8-b9a8-49b7-bb68-40b069995de3@6b9e5",
+      "displayName": "",
+      "id": "6b9e5",
+      "name": "Map #3.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "61d4b8d8-b9a8-49b7-bb68-40b069995de3@a7257"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7ff75": {
+      "importer": "gltf-material",
+      "uuid": "61d4b8d8-b9a8-49b7-bb68-40b069995de3@7ff75",
+      "displayName": "",
+      "id": "7ff75",
+      "name": "Material #27.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "258c4": {
+      "importer": "gltf-scene",
+      "uuid": "61d4b8d8-b9a8-49b7-bb68-40b069995de3@258c4",
+      "displayName": "",
+      "id": "258c4",
+      "name": "cjz_jianshi.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "Map #3",
+        "uri": "61d4b8d8-b9a8-49b7-bb68-40b069995de3@a7257"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "61d4b8d8-b9a8-49b7-bb68-40b069995de3@a5170"
+      ],
+      "skeletons": [],
+      "textures": [
+        "61d4b8d8-b9a8-49b7-bb68-40b069995de3@6b9e5"
+      ],
+      "materials": [
+        "61d4b8d8-b9a8-49b7-bb68-40b069995de3@7ff75"
+      ],
+      "scenes": [
+        "61d4b8d8-b9a8-49b7-bb68-40b069995de3@258c4"
+      ]
+    }
+  }
+}

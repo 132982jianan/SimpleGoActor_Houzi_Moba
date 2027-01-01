@@ -1,0 +1,291 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb;clientpb";
+
+// 客户端与服务端统一业务封包（经 RSA-1024 首帧协商 + AES-128-ECB + varint32 加密帧传输）
+message ClientMsg {
+  int32 msgId = 1; // 消息ID（对应 enum MsgId）
+  int32 seq = 2;   // 请求序号（服务端主动推送时为 0）
+  bytes body = 3;  // 具体消息体 Protobuf 序列化字节
+}
+
+////////// 通用业务枚举 //////////
+
+// 登录方式（已去掉微信/第三方，采用账号输入直登）
+enum LoginType {
+  LOGIN_TYPE_NONE = 0;    // 未指定
+  LOGIN_TYPE_ACCOUNT = 1; // 账号输入直接登录（首次自动建档）
+}
+
+// 玩家当前业务状态
+enum UserStatus {
+  USER_STATUS_NORMAL = 0;    // 大厅空闲
+  USER_STATUS_GAME = 1;      // 3v3 帧同步对局中
+  USER_STATUS_ROOM = 2;      // 好友组队房间中
+  USER_STATUS_LIVE = 3;      // 观看直播中
+  USER_STATUS_GAME_OVER = 4; // 对局结算中
+}
+
+// 阵营队伍类型（3v3 红蓝双方）
+enum TeamType {
+  TEAM_TYPE_MY = 0;    // 友方阵营（蓝方）
+  TEAM_TYPE_ENEMY = 1; // 敌方阵营（红方）
+}
+
+// 房间全生命周期状态
+enum RoomStatus {
+  ROOM_STATUS_WAITING = 0;   // 好友组队等待中
+  ROOM_STATUS_MATCHING = 1;  // 房间匹配路人中
+  ROOM_STATUS_LOADING = 2;   // 对局场景加载进度同步中
+  ROOM_STATUS_GAMING = 3;    // 50ms 帧同步战斗进行中
+  ROOM_STATUS_GAME_OVER = 4; // 对局已结束
+}
+
+// 匹配模式
+enum MatchType {
+  MATCH_TYPE_NORMAL = 0;    // 普通 3v3 匹配
+  MATCH_TYPE_RANKED = 1;    // 排位 3v3 匹配
+  MATCH_TYPE_TEAM_ROOM = 2; // 好友组队房间匹配
+}
+
+// 英雄 8 维可强化属性类型
+enum AttrPromoteType {
+  ATTR_PROMOTE_ATT = 0;    // 攻击
+  ATTR_PROMOTE_DEF = 1;    // 防御
+  ATTR_PROMOTE_HP = 2;     // 生命
+  ATTR_PROMOTE_CRI = 3;    // 暴击率
+  ATTR_PROMOTE_RESU = 4;   // 复活率
+  ATTR_PROMOTE_SPEED = 5;  // 移速提升率
+  ATTR_PROMOTE_CD = 6;     // 冷却缩减率
+  ATTR_PROMOTE_HUI_HP = 7; // 每 5 秒回血率
+}
+
+// 排行榜类型
+enum RankType {
+  RANK_TYPE_ACTIVE = 0; // 周活跃榜
+  RANK_TYPE_POWER = 1;  // 英雄战力榜
+  RANK_TYPE_COMBAT = 2; // 排位战绩榜
+}
+
+// 背包操作类型
+enum BagHandleType {
+  BAG_HANDLE_SELL = 0; // 出售道具换取金币
+}
+
+// 关注列表筛选状态
+enum QueryUserState {
+  QUERY_STATE_LIVE = 0;    // 直播中（对局中可观战）
+  QUERY_STATE_ONLINE = 1;  // 在线
+  QUERY_STATE_OFFLINE = 2; // 离线
+}
+
+// 聊天频道
+enum ChatChannel {
+  CHAT_CHANNEL_COMP = 0;    // 全服综合频道
+  CHAT_CHANNEL_PRIVATE = 1; // 私聊频道
+  CHAT_CHANNEL_ROOM = 2;    // 房间 / 战内 / 直播弹幕频道
+}
+
+// 房间频道子场景类型
+enum ChatRoomType {
+  CHAT_ROOM_TYPE_ROOM = 0; // 组队房间内聊天
+  CHAT_ROOM_TYPE_GAME = 1; // 战斗中快捷/文字聊天
+  CHAT_ROOM_TYPE_LIVE = 2; // 直播观战弹幕
+}
+
+// 战内聊天可见范围
+enum ChatScopeType {
+  CHAT_SCOPE_TEAM = 0; // 仅我方阵营可见
+  CHAT_SCOPE_ALL = 1;  // 全场双方可见
+}
+
+// 增量状态变更类型（对应原 StatusNotify）
+enum StatusType {
+  STATUS_TYPE_NONE = 0;
+  STATUS_TYPE_COIN = 1;         // 金币变动
+  STATUS_TYPE_EXP = 2;          // 英雄经验变动
+  STATUS_TYPE_LEVEL = 3;        // 英雄等级变动
+  STATUS_TYPE_ITEM = 4;         // 背包道具变动
+  STATUS_TYPE_ACTIVE_VALUE = 5; // 今日活跃值变动
+  STATUS_TYPE_FANS_COUNT = 6;   // 粉丝数变动
+}
+
+enum StatusAction {
+  STATUS_ACTION_UPDATE = 0; // 覆盖为最新值
+  STATUS_ACTION_ADD = 1;    // 增量增加
+  STATUS_ACTION_DELETE = 2; // 增量扣除
+}
+
+////////// 通用业务数据结构 //////////
+
+// 英雄养成与 8 维强化详情（对应原 NCharacter）
+message HeroInfo {
+  int32 heroId = 1;       // 英雄配置 ID（对应 CharacterDefine.ID，1/2/3...）
+  int32 level = 2;        // 英雄等级
+  int32 exp = 3;          // 当前经验
+  int32 levelExp = 4;     // 升级所需总经验
+  int64 playerId = 5;     // 所属玩家 ID
+  int32 att = 6;          // 当前攻击
+  int32 def = 7;          // 当前防御
+  int32 hp = 8;           // 当前生命
+  float cri = 9;          // 暴击率
+  float resu = 10;        // 复活率
+  int32 speed = 11;       // 速度显示值
+  float speedValue = 12;  // 实际移速浮点值
+  float cd = 13;          // 减冷却率
+  float huiHp = 14;       // 每 5 秒回血率
+  int32 attSpot = 15;     // 攻击强化点
+  int32 defSpot = 16;     // 防御强化点
+  int32 hpSpot = 17;      // 生命强化点
+  int32 criSpot = 18;     // 暴击强化点
+  int32 resuSpot = 19;    // 复活强化点
+  int32 speedSpot = 20;   // 移速强化点
+  int32 cdSpot = 21;      // 冷却强化点
+  int32 huiHpSpot = 22;   // 回血强化点
+  int32 power = 23;       // 英雄综合战力 cPower
+}
+
+// 背包道具条目（对应原 NItem）
+message BagItem {
+  int32 itemId = 1; // 道具配置 ID
+  int32 count = 2;  // 数量
+  int32 type = 3;   // 道具类型（0 竞技道具 / 强化宝石 / 魔符等）
+  int32 money = 4;  // 关联金额/回收价
+  bool isUse = 5;   // 是否处于装配/使用状态
+}
+
+// 玩家全量档案（对应原 NUser）
+message PlayerProfile {
+  int64 playerId = 1;               // 玩家全局唯一 ID
+  string loginName = 2;             // 登录账号名
+  string nickname = 3;              // 昵称
+  string avatar = 4;                // 头像标识或 URL
+  int32 gender = 5;                 // 性别（1男 2女）
+  int64 coin = 6;                   // 金币余额
+  HeroInfo selectedHero = 7;        // 当前出战英雄信息
+  repeated int32 unlockedHeroIds = 8; // 已解锁英雄配置 ID 列表
+  repeated BagItem bag = 9;         // 背包道具列表
+  bool isFollow = 10;               // 查询他人时：我是否已关注该玩家
+  bool online = 11;                 // 是否在线
+  int32 fansCount = 12;             // 粉丝数量
+  UserStatus userStatus = 13;       // 当前状态（大厅/组队/战斗/直播）
+  string scoreText = 14;            // 进行中对局的实时比分文案（如 "3:2"）
+  TeamType teamType = 15;           // 所在房间阵营
+  int32 roomNum = 16;               // 所在房间当前人数
+  int32 todayActiveValue = 17;      // 今日活跃值
+  int32 weekActiveValue = 18;       // 本周活跃值
+  bool isRobot = 19;                // 是否系统补位机器人
+}
+
+// 单条增量状态变更
+message StatusChange {
+  StatusType type = 1;
+  StatusAction action = 2;
+  int32 id = 3;     // 道具 ID 或属性 ID
+  int64 value = 4;  // 变化值或最新值
+}
+
+// 活跃度宝箱状态（boxId 1..5 每日宝箱，6..7 每周宝箱）
+message BoxRewardInfo {
+  int32 boxId = 1;
+  bool isReward = 2;
+}
+
+// 排行榜条目（对应原 NUserRankVo）
+message RankUserEntry {
+  int64 playerId = 1;     // 玩家 ID
+  int32 heroId = 2;       // 英雄配置 ID
+  int32 rank = 3;         // 排名（1 起）
+  int32 gender = 4;       // 性别
+  int32 onlineStatus = 5; // 0离线 1在线 2游戏中
+  int32 heroLevel = 6;    // 英雄等级
+  int32 heroPower = 7;    // 英雄战力
+  int32 heroAtt = 8;      // 英雄攻击
+  int32 heroDef = 9;      // 英雄防御
+  string nickname = 10;   // 玩家昵称
+  string avatar = 11;     // 玩家头像
+  int32 fansCount = 12;   // 粉丝数
+  int32 grade = 13;       // 排位段位等级
+  int32 victoryCount = 14;// 胜利次数
+  int32 fightCount = 15;  // 总战斗次数
+  int32 mvpCount = 16;    // MVP 次数
+  int32 activeValue = 17; // 活跃度（活跃榜排序分）
+}
+
+// 拍卖行拍品条目（对应原 NAuctionItem）
+message AuctionItemInfo {
+  int64 auctionId = 1;       // 拍卖单唯一 ID
+  int64 sellerId = 2;        // 卖家玩家 ID
+  int32 itemId = 3;          // 道具配置 ID
+  int32 count = 4;           // 挂拍数量
+  int32 onePrice = 5;        // 一口价（预留）
+  int32 biddingPrice = 6;    // 起拍底价
+  int32 currentPrice = 7;    // 当前最高出价
+  int64 bidderId = 8;        // 当前最高出价者 ID
+  string bidderNickname = 9; // 当前最高出价者昵称
+  int64 remainingTimeMs = 10;// 剩余竞拍时间（毫秒）
+}
+
+// 房间/对局成员快照（对应原 RoomUser）
+message RoomMember {
+  int64 playerId = 1;             // 玩家 ID
+  string nickname = 2;            // 昵称
+  string avatar = 3;              // 头像
+  int32 heroId = 4;               // 选用英雄配置 ID
+  TeamType teamType = 5;          // 所属阵营
+  bool isRobot = 6;               // 是否机器人
+  PlayerProfile profile = 7;      // 玩家快照（含英雄 8 维战斗属性）
+  repeated BagItem sportsItems = 8; // 携带进入对局的竞技道具列表
+}
+
+// 房间全量信息快照（统一承载好友组队房与 3v3 战斗房，对应原 NRoom）
+message RoomInfo {
+  int64 roomId = 1;                  // 房间 ID
+  string roomUuid = 2;               // 全局唯一房间 UUID
+  int64 ownerId = 3;                 // 房主玩家 ID
+  MatchType matchType = 4;           // 匹配模式
+  repeated RoomMember myTeam = 5;    // 蓝方成员列表（最多 3 人）
+  repeated RoomMember enemyTeam = 6; // 红方成员列表（最多 3 人）
+  RoomStatus roomStatus = 7;         // 房间当前状态
+  int32 randomSeed = 8;              // 帧同步确定性随机数种子
+  string scoreText = 9;              // 当前实时比分
+  int64 gameOverTimeMs = 10;         // 对局结束/超时时间戳（毫秒）
+  int32 currentFrame = 11;           // 当前逻辑帧号（重连/进直播用）
+}
+
+// 统一聊天消息（合并原 Game.ChatMessage 与 Battle.ChatMessage）
+message ChatMessage {
+  ChatChannel channel = 1;      // 综合 / 私聊 / 房间
+  int64 fromId = 2;             // 发送者玩家 ID
+  string fromName = 3;          // 发送者昵称
+  int32 fromLevel = 4;          // 发送者英雄等级
+  int32 fromHeroId = 5;         // 发送者英雄 ID
+  int64 toId = 6;               // 私聊接收者 ID
+  string toName = 7;            // 私聊接收者昵称
+  int32 toLevel = 8;            // 私聊接收者英雄等级
+  int32 toHeroId = 9;           // 私聊接收者英雄 ID
+  string content = 10;          // 消息正文
+  int64 timeSec = 11;           // 发送时间戳（秒）
+  ChatRoomType chatRoomType = 12; // 房间频道子类型（组队/战内/直播弹幕）
+  int64 liveHostPlayerId = 13;  // 直播弹幕所属主播玩家 ID
+  ChatScopeType scopeType = 14; // 战内发送范围（仅友方 / 全部）
+}
+
+// 历史战绩列表单条摘要（对应原 NHistoryRecord）
+message HistoryRecordSummary {
+  int64 battleId = 1;  // 战局唯一 ID
+  int64 playerId = 2;  // 玩家 ID
+  int32 heroId = 3;    // 使用英雄配置 ID
+  string timeText = 4; // 对局时间格式化文本
+  int32 level = 5;     // 英雄等级
+  string att = 6;      // 攻击显示值
+  string def = 7;      // 防御显示值
+  int32 kills = 8;     // 击杀数（人头）
+  int32 deaths = 9;    // 阵亡数
+  int32 assists = 10;  // 助攻数
+  bool isMvp = 11;     // 是否 MVP
+  string score = 12;   // 综合评分
+  bool isVictory = 13; // 是否胜利
+}

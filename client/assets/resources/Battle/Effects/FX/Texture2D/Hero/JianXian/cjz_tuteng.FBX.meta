@@ -1,0 +1,146 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "0c6cc78e-3d65-450b-b0ff-faab6539f923",
+  "files": [],
+  "subMetas": {
+    "43296": {
+      "importer": "gltf-scene",
+      "uuid": "0c6cc78e-3d65-450b-b0ff-faab6539f923@43296",
+      "displayName": "",
+      "id": "43296",
+      "name": "cjz_tuteng.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "76b2c": {
+      "importer": "gltf-mesh",
+      "uuid": "0c6cc78e-3d65-450b-b0ff-faab6539f923@76b2c",
+      "displayName": "",
+      "id": "76b2c",
+      "name": "6or_magetower_totem03.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 514
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "1e361": {
+      "importer": "gltf-embeded-image",
+      "uuid": "0c6cc78e-3d65-450b-b0ff-faab6539f923@1e361",
+      "displayName": "",
+      "id": "1e361",
+      "name": "6OR_MAGETOWER_TOTEMS.png.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "85a33": {
+      "importer": "texture",
+      "uuid": "0c6cc78e-3d65-450b-b0ff-faab6539f923@85a33",
+      "displayName": "",
+      "id": "85a33",
+      "name": "6OR_MAGETOWER_TOTEMS.png.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "0c6cc78e-3d65-450b-b0ff-faab6539f923@1e361"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "6d66b": {
+      "importer": "gltf-material",
+      "uuid": "0c6cc78e-3d65-450b-b0ff-faab6539f923@6d66b",
+      "displayName": "",
+      "id": "6d66b",
+      "name": "6or_magetower_totem03_0.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "6OR_MAGETOWER_TOTEMS.png",
+        "uri": "0c6cc78e-3d65-450b-b0ff-faab6539f923@1e361"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "0c6cc78e-3d65-450b-b0ff-faab6539f923@76b2c"
+      ],
+      "skeletons": [],
+      "textures": [
+        "0c6cc78e-3d65-450b-b0ff-faab6539f923@85a33"
+      ],
+      "materials": [
+        "0c6cc78e-3d65-450b-b0ff-faab6539f923@6d66b"
+      ],
+      "scenes": [
+        "0c6cc78e-3d65-450b-b0ff-faab6539f923@43296"
+      ]
+    }
+  }
+}

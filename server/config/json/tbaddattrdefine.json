@@ -1,0 +1,200 @@
+[
+  {
+    "id": 1,
+    "range": [
+      0,
+      29
+    ],
+    "probability": 100,
+    "attrType": "GEM"
+  },
+  {
+    "id": 2,
+    "range": [
+      30,
+      34
+    ],
+    "probability": 90,
+    "attrType": "GEM"
+  },
+  {
+    "id": 3,
+    "range": [
+      35,
+      39
+    ],
+    "probability": 80,
+    "attrType": "GEM"
+  },
+  {
+    "id": 4,
+    "range": [
+      40,
+      44
+    ],
+    "probability": 70,
+    "attrType": "GEM"
+  },
+  {
+    "id": 5,
+    "range": [
+      45,
+      49
+    ],
+    "probability": 60,
+    "attrType": "GEM"
+  },
+  {
+    "id": 6,
+    "range": [
+      50,
+      54
+    ],
+    "probability": 50,
+    "attrType": "GEM"
+  },
+  {
+    "id": 7,
+    "range": [
+      55,
+      59
+    ],
+    "probability": 45,
+    "attrType": "GEM"
+  },
+  {
+    "id": 8,
+    "range": [
+      60,
+      64
+    ],
+    "probability": 40,
+    "attrType": "GEM"
+  },
+  {
+    "id": 9,
+    "range": [
+      65,
+      69
+    ],
+    "probability": 35,
+    "attrType": "GEM"
+  },
+  {
+    "id": 10,
+    "range": [
+      70,
+      79
+    ],
+    "probability": 30,
+    "attrType": "GEM"
+  },
+  {
+    "id": 11,
+    "range": [
+      80,
+      89
+    ],
+    "probability": 20,
+    "attrType": "GEM"
+  },
+  {
+    "id": 12,
+    "range": [
+      90,
+      94
+    ],
+    "probability": 10,
+    "attrType": "GEM"
+  },
+  {
+    "id": 13,
+    "range": [
+      95,
+      99
+    ],
+    "probability": 5,
+    "attrType": "GEM"
+  },
+  {
+    "id": 14,
+    "range": [
+      0,
+      29
+    ],
+    "probability": 100,
+    "attrType": "SPAR"
+  },
+  {
+    "id": 15,
+    "range": [
+      30,
+      39
+    ],
+    "probability": 90,
+    "attrType": "SPAR"
+  },
+  {
+    "id": 16,
+    "range": [
+      40,
+      49
+    ],
+    "probability": 80,
+    "attrType": "SPAR"
+  },
+  {
+    "id": 17,
+    "range": [
+      50,
+      59
+    ],
+    "probability": 70,
+    "attrType": "SPAR"
+  },
+  {
+    "id": 18,
+    "range": [
+      60,
+      69
+    ],
+    "probability": 60,
+    "attrType": "SPAR"
+  },
+  {
+    "id": 19,
+    "range": [
+      70,
+      79
+    ],
+    "probability": 50,
+    "attrType": "SPAR"
+  },
+  {
+    "id": 20,
+    "range": [
+      80,
+      89
+    ],
+    "probability": 40,
+    "attrType": "SPAR"
+  },
+  {
+    "id": 21,
+    "range": [
+      90,
+      99
+    ],
+    "probability": 30,
+    "attrType": "SPAR"
+  },
+  {
+    "id": 22,
+    "range": [
+      100,
+      110
+    ],
+    "probability": 20,
+    "attrType": "SPAR"
+  }
+]

@@ -1,0 +1,146 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "d91edb95-06ad-49bf-a87b-baa9fee34889",
+  "files": [],
+  "subMetas": {
+    "0664b": {
+      "importer": "gltf-mesh",
+      "uuid": "d91edb95-06ad-49bf-a87b-baa9fee34889@0664b",
+      "displayName": "",
+      "id": "0664b",
+      "name": "T_shangjinlieren_feidao01.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 90
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d4f45": {
+      "importer": "gltf-embeded-image",
+      "uuid": "d91edb95-06ad-49bf-a87b-baa9fee34889@d4f45",
+      "displayName": "",
+      "id": "d4f45",
+      "name": "Map #2.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "1da29": {
+      "importer": "texture",
+      "uuid": "d91edb95-06ad-49bf-a87b-baa9fee34889@1da29",
+      "displayName": "",
+      "id": "1da29",
+      "name": "Map #2.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "d91edb95-06ad-49bf-a87b-baa9fee34889@d4f45"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c28f0": {
+      "importer": "gltf-material",
+      "uuid": "d91edb95-06ad-49bf-a87b-baa9fee34889@c28f0",
+      "displayName": "",
+      "id": "c28f0",
+      "name": "Material #26.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9f94f": {
+      "importer": "gltf-scene",
+      "uuid": "d91edb95-06ad-49bf-a87b-baa9fee34889@9f94f",
+      "displayName": "",
+      "id": "9f94f",
+      "name": "T_shangjinlieren_feidao01.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "Map #2",
+        "uri": "d91edb95-06ad-49bf-a87b-baa9fee34889@d4f45"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "d91edb95-06ad-49bf-a87b-baa9fee34889@0664b"
+      ],
+      "skeletons": [],
+      "textures": [
+        "d91edb95-06ad-49bf-a87b-baa9fee34889@1da29"
+      ],
+      "materials": [
+        "d91edb95-06ad-49bf-a87b-baa9fee34889@c28f0"
+      ],
+      "scenes": [
+        "d91edb95-06ad-49bf-a87b-baa9fee34889@9f94f"
+      ]
+    }
+  }
+}

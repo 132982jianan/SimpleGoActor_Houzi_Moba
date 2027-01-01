@@ -1,0 +1,48 @@
+# Deploy runtime volumes, compiled binaries & local runtime data
+deploy/data/
+
+# Go build, test & coverage artifacts
+server/bin/
+server/gameserver
+server/*.exe
+*.test
+*.out
+coverage.html
+
+# Cocos Creator 3.8.x Client generated, cache & build artifacts
+# (Keep client/assets/, client/settings/, client/typings/, client/package.json, client/tsconfig*.json)
+client/library/
+client/local/
+client/temp/
+client/build/
+client/profiles/
+client/.creator/
+client/node_modules/
+client/dist/
+client/*.local
+
+# Insight Admin (Vue 3 + Vite) dependencies, builds & local env
+server/insight_admin/node_modules/
+server/insight_admin/dist/
+server/insight_admin/.vite/
+server/insight_admin/*.local
+*.tsbuildinfo
+
+# Excel / Luban temporary lock & cache files
+**/~$*.xlsx
+excel/Tools/Luban/cache/
+
+# Logs & temporary files
+*.log
+*.tmp
+logs/
+tmp/
+
+# IDE & OS metadata
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,294 @@
+syntax = "proto3";
+
+package simplegoactor.rpc;
+
+option go_package = "simplegoactor/server/common/proto/rpcpb;rpcpb";
+
+// ==================== SessionActor 内部消息 ====================
+
+// 客户端 WebSocket 建连初始化会话
+message SessionConnectedAsk {
+  int64 sessionId = 1;   // 会话唯一 ID
+  string remoteAddr = 2; // 客户端 IP 地址
+}
+message SessionConnectedAnswer {
+  bool ok = 1;
+}
+
+// 会话收到客户端上行解密帧并按登录态路由分发
+message SessionRecvClientMsgAsk {
+  int32 msgId = 1; // clientpb.MsgId
+  int32 seq = 2;   // 请求序号
+  bytes body = 3;  // 消息体字节
+}
+message SessionRecvClientMsgAnswer {
+  bool ok = 1;
+}
+
+// 向客户端 WebSocket 连接加密发送下行协议帧
+message SessionSendMsgAsk {
+  int32 msgId = 1; // clientpb.MsgId
+  int32 seq = 2;   // 请求序号（推送为 0）
+  bytes body = 3;  // 序列化字节
+}
+message SessionSendMsgAnswer {
+  bool ok = 1;
+}
+
+// 客户端 WebSocket 断连清理会话并通知账号/玩家离线
+message SessionDisconnectedAsk {
+  string reason = 1;
+}
+message SessionDisconnectedAnswer {
+  bool ok = 1;
+}
+
+// 顶号互踢或管理踢人后下发登出原因并强制关闭连接
+message SessionForceCloseAsk {
+  int32 logoutReason = 1; // clientpb.LogoutReason
+  string message = 2;
+}
+message SessionForceCloseAnswer {
+  bool ok = 1;
+}
+
+// 会话心跳超时周期巡检
+message SessionHeartbeatTickAsk {
+}
+message SessionHeartbeatTickAnswer {
+  bool ok = 1;
+}
+
+// 优雅停服关闭 SessionActor
+message SessionShutdownAsk {
+}
+message SessionShutdownAnswer {
+  bool ok = 1;
+}
+
+// ==================== AccountActor 内部消息 ====================
+
+// 账号串行鉴权、跨 Game 顶号互踢、首次自动建档并加载角色
+message AccountLoginInternalAsk {
+  int64 sessionId = 1;  // 请求会话 ID
+  int32 loginType = 2;  // clientpb.LoginType (LOGIN_TYPE_ACCOUNT)
+  string loginName = 3; // 登录账号名
+  string token = 4;     // Portal 签发短期票据
+  string clientIp = 5;  // 客户端 IP
+}
+message AccountLoginInternalAnswer {
+  bool ok = 1;
+  int32 code = 2;           // clientpb.ErrorCode
+  int64 playerId = 3;       // 玩家 ID（首次自动创建）
+  string accountKey = 4;    // 全局账号键
+  bytes loginRespRaw = 5;   // 序列化 clientpb.PlayerLoginResp
+}
+
+// 跨 Game 节点顶号或管理踢下线驱逐旧会话
+message AccountKickInternalAsk {
+  int64 targetSessionId = 1; // 目标旧会话 ID（0 表示驱逐当前会话）
+  int32 logoutReason = 2;    // clientpb.LogoutReason
+  string message = 3;
+}
+message AccountKickInternalAnswer {
+  bool ok = 1;
+}
+
+// 会话断开时同步通知账号解绑会话并触发玩家离线
+message AccountSessionClosedAsk {
+  int64 sessionId = 1;
+}
+message AccountSessionClosedAnswer {
+  bool ok = 1;
+}
+
+// 优雅停服关闭 AccountActor
+message AccountShutdownAsk {
+}
+message AccountShutdownAnswer {
+  bool ok = 1;
+}
+
+// ==================== PlayerActor 内部消息 ====================
+
+// 玩家上线加载主档、执行零点懒重置、领取离线待发资产并校验活跃房间
+message PlayerOnlineAsk {
+  int64 sessionId = 1;   // 绑定会话 ID
+  string accountKey = 2; // 账号键
+  string loginName = 3;  // 登录账号名
+  string clientIp = 4;   // 客户端 IP
+}
+message PlayerOnlineAnswer {
+  bool ok = 1;
+  int32 code = 2;         // clientpb.ErrorCode
+  bytes loginRespRaw = 3; // 序列化 clientpb.PlayerLoginResp
+}
+
+// 玩家离线刷盘并异步通知所在房间/匹配队列/关注粉丝
+message PlayerOfflineAsk {
+  int64 sessionId = 1; // 离线会话 ID（幂等防误触新连接）
+}
+message PlayerOfflineAnswer {
+  bool ok = 1;
+}
+
+// 玩家周期脏数据自动落盘 Tick
+message PlayerFlushTickAsk {
+}
+message PlayerFlushTickAnswer {
+  bool ok = 1;
+}
+
+// 转发客户端业务请求至 PlayerActor 串行处理
+message PlayerClientRequestAsk {
+  int64 sessionId = 1;
+  int32 msgId = 2;
+  int32 seq = 3;
+  bytes body = 4;
+}
+message PlayerClientRequestAnswer {
+  bool ok = 1;
+}
+
+// 向玩家当前绑定的在线会话转发下行推送消息
+message PlayerPushClientMsgAsk {
+  int32 msgId = 1;
+  bytes body = 2;
+}
+message PlayerPushClientMsgAnswer {
+  bool pushed = 1;
+}
+
+// 3v3 对局结算后异步向 PlayerActor 发放金币/经验/掉落道具、更新 UserStat 与每日任务
+message PlayerApplySettlementAsk {
+  int64 battleId = 1;
+  string idempotentKey = 2;
+  bool isVictory = 3;
+  bool isMvp = 4;
+  int32 kills = 5;
+  int32 deaths = 6;
+  int32 assists = 7;
+  int32 robCartCount = 8;
+  int32 protectCartCount = 9;
+  int32 score = 10;
+  int64 rewardCoin = 11;
+  int32 rewardExp = 12;
+  int32 battleDurationMin = 13;
+  repeated int32 rewardItemIds = 14;
+  repeated int32 rewardItemCounts = 15;
+}
+message PlayerApplySettlementAnswer {
+  bool ok = 1;
+}
+
+// 拍卖行退币 / 成交发金币或道具 / 流拍退道具回调（带幂等键）
+message PlayerApplyAuctionAssetAsk {
+  string idempotentKey = 1;
+  int64 coinDelta = 2;
+  int32 itemId = 3;
+  int32 itemCountDelta = 4;
+  string reason = 5;
+  string tipMessage = 6;
+}
+message PlayerApplyAuctionAssetAnswer {
+  bool ok = 1;
+}
+
+// 房间或直播结束后清理玩家当前绑定状态
+message PlayerRoomEndedAsk {
+  int64 roomId = 1;
+  bool isLive = 2;
+  string reason = 3;
+}
+message PlayerRoomEndedAnswer {
+  bool ok = 1;
+}
+
+// 玩家粉丝数增量变更（他人关注/取关时同步刷新）
+message PlayerFansChangedAsk {
+  int32 delta = 1;
+}
+message PlayerFansChangedAnswer {
+  bool ok = 1;
+}
+
+// Insight 运维后台修改在线玩家资产（金币/道具/解锁英雄）
+message PlayerAdminModifyAssetAsk {
+  int64 coinDelta = 1;
+  int32 itemId = 2;
+  int32 itemCountDelta = 3;
+  int32 unlockHeroId = 4;
+  string operator = 5;
+  string reason = 6;
+}
+message PlayerAdminModifyAssetAnswer {
+  bool ok = 1;
+  string message = 2;
+  int64 newCoin = 3;
+}
+
+// 查询在线玩家实时内存摘要（供 Insight 后台展示）
+message PlayerGetSummaryAsk {
+}
+message PlayerGetSummaryAnswer {
+  bool ok = 1;
+  int64 playerId = 2;
+  string loginName = 3;
+  string nickname = 4;
+  int64 coin = 5;
+  int32 selectedHeroId = 6;
+  int32 heroPower = 7;
+  int64 activeRoomId = 8;
+  int32 userStatus = 9;
+  bool online = 10;
+  int64 updatedAt = 11;
+}
+
+// 优雅停服强制刷盘并退出 PlayerActor
+message PlayerShutdownAsk {
+}
+message PlayerShutdownAnswer {
+  bool ok = 1;
+}
+
+// ==================== MobaRoomActor 内部消息 ====================
+
+// MobaRoomActor 50ms 逻辑帧 Tick（驱动 20fps 帧广播、分帧补帧、每 20 帧直播推送、加载/对局超时）
+message MobaRoomFrameTickAsk {
+  int64 nowMs = 1;
+}
+message MobaRoomFrameTickAnswer {
+  bool ok = 1;
+}
+
+// 优雅停服清理并关闭 MobaRoomActor
+message MobaRoomShutdownAsk {
+}
+message MobaRoomShutdownAnswer {
+  bool ok = 1;
+}
+
+// ==================== Center Actor 内部消息 ====================
+
+// MatchActor 100ms 周期凑局与超时机器人补位 Tick
+message CenterMatchTickAsk {
+  int64 nowMs = 1;
+}
+message CenterMatchTickAnswer {
+  bool ok = 1;
+}
+
+// AuctionActor 1 秒周期扫描 12 小时到期拍品自动结算 Tick
+message CenterAuctionTickAsk {
+  int64 nowMs = 1;
+}
+message CenterAuctionTickAnswer {
+  bool ok = 1;
+}
+
+// Center 全部 Actor 优雅停服关闭消息
+message CenterActorShutdownAsk {
+}
+message CenterActorShutdownAnswer {
+  bool ok = 1;
+}

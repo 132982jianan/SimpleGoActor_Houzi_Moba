@@ -1,0 +1,78 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "da589491-8775-4251-8de6-a548625af187",
+  "files": [],
+  "subMetas": {
+    "2dd28": {
+      "importer": "gltf-mesh",
+      "uuid": "da589491-8775-4251-8de6-a548625af187@2dd28",
+      "displayName": "",
+      "id": "2dd28",
+      "name": "Cone001.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 70
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e041d": {
+      "importer": "gltf-scene",
+      "uuid": "da589491-8775-4251-8de6-a548625af187@e041d",
+      "displayName": "",
+      "id": "e041d",
+      "name": "Cone001.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "da589491-8775-4251-8de6-a548625af187@2dd28"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "da589491-8775-4251-8de6-a548625af187@e041d"
+      ]
+    }
+  }
+}

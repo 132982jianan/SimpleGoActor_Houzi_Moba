@@ -1,0 +1,138 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb;clientpb";
+
+import "client/common.proto";
+import "client/error.proto";
+
+// 校验当前玩家是否满足开房条件请求
+message RoomValidateOpenReq {
+}
+message RoomValidateOpenResp {
+  ErrorCode code = 1;
+}
+
+// 获取当前所在组队房间，若无则由系统创建一间新的好友组队房
+message RoomMyReq {
+}
+message RoomMyResp {
+  ErrorCode code = 1;
+  RoomInfo room = 2;
+}
+
+// 邀请好友加入当前组队房间指定阵营请求
+message RoomInviteReq {
+  int64 toPlayerId = 1; // 被邀请者玩家 ID
+  TeamType teamType = 2; // 邀请加入的阵营（蓝方/红方）
+}
+message RoomInviteResp {
+  ErrorCode code = 1;
+}
+
+// 服务端向被邀请者推送好友房间邀请
+message RoomInvitePush {
+  int64 roomId = 1;         // 邀请房间 ID
+  int64 fromPlayerId = 2;   // 邀请人玩家 ID
+  string fromNickname = 3;  // 邀请人昵称
+  TeamType teamType = 4;    // 邀请阵营
+}
+
+// 被邀请者回复同意或拒绝好友邀请
+message RoomInviteReplyReq {
+  int64 roomId = 1;       // 邀请房间 ID
+  int64 fromPlayerId = 2; // 邀请人玩家 ID
+  TeamType teamType = 3;  // 邀请阵营
+  bool accept = 4;        // true=同意加入, false=拒绝
+}
+message RoomInviteReplyResp {
+  ErrorCode code = 1;
+  RoomInfo room = 2; // 同意加入成功时返回房间全量快照
+}
+
+// 主动申请加入指定房间请求
+message RoomApplyJoinReq {
+  int64 roomId = 1; // 目标房间 ID
+}
+message RoomApplyJoinResp {
+  ErrorCode code = 1;
+}
+
+// 服务端向房主推送玩家的入房申请
+message RoomApplyJoinPush {
+  int64 roomId = 1;        // 房间 ID
+  int64 fromPlayerId = 2;  // 申请人 ID
+  string fromNickname = 3; // 申请人昵称
+}
+
+// 房主审批同意或拒绝入房申请
+message RoomApplyReplyReq {
+  int64 roomId = 1;       // 房间 ID
+  int64 fromPlayerId = 2; // 申请人 ID
+  bool accept = 3;        // true=同意入房, false=拒绝
+  TeamType teamType = 4;  // 房主为申请人分配的阵营
+}
+message RoomApplyReplyResp {
+  ErrorCode code = 1;
+}
+
+// 房主将指定成员踢出组队房间
+message RoomKickReq {
+  int64 targetPlayerId = 1; // 被踢成员 ID
+}
+message RoomKickResp {
+  ErrorCode code = 1;
+}
+
+// 退出当前组队房间（房主退出时自动移交房主或解散空房）
+message RoomLeaveReq {
+}
+message RoomLeaveResp {
+  ErrorCode code = 1;
+}
+
+// 房主点击开始游戏请求
+message RoomStartGameReq {
+  bool isMatchOther = 1; // true=进入房间匹配池匹配其他真人/补机器人; false=直接补机器人开战
+}
+message RoomStartGameResp {
+  ErrorCode code = 1;
+}
+
+// 单人发起普通匹配或排位匹配请求（若已有未结束对局将直接触发重连恢复）
+message MatchStartReq {
+  MatchType matchType = 1; // MATCH_TYPE_NORMAL / MATCH_TYPE_RANKED
+}
+message MatchStartResp {
+  ErrorCode code = 1;
+}
+
+// 取消匹配请求
+message MatchCancelReq {
+}
+message MatchCancelResp {
+  ErrorCode code = 1;
+}
+
+// 断线重连恢复进行中对局请求（登录后若 activeRoomId > 0 自动调用）
+message ReconnectBattleReq {
+  int64 roomId = 1; // 待恢复房间 ID（0 表示由服务端按当前绑定房号自动查找）
+}
+message ReconnectBattleResp {
+  ErrorCode code = 1;
+  RoomInfo room = 2;              // 最新房间与阵容快照（含 randomSeed 与 currentFrame）
+  bool clearLocalFrameCache = 3;  // true=需清空客户端本地历史帧缓存并从 0 帧补起
+}
+
+// 组队房间成员变动/踢出/解散状态推送
+message RoomStatePush {
+  RoomInfo room = 1; // 最新房间状态（被踢出或解散时 roomStatus=ROOM_STATUS_GAME_OVER）
+  string notice = 2; // 可选提示文案（如“房主已将您移出房间”）
+}
+
+// 3v3 匹配成功（或重连命中）进入战斗场景加载推送
+message MatchSuccessPush {
+  RoomInfo room = 1;             // 6 人完整阵容与 randomSeed 快照
+  bool clearLocalFrameCache = 2; // 是否要求客户端清理本地帧缓存
+}

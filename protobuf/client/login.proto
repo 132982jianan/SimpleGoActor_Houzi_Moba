@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb;clientpb";
+
+import "client/common.proto";
+import "client/error.proto";
+
+// 心跳请求（客户端每 5 秒发送一次）
+message HeartReq {
+  int64 clientTimeMs = 1; // 客户端时间戳（毫秒）
+}
+message HeartResp {
+  ErrorCode code = 1;      // 错误码
+  int64 serverTimeMs = 2;  // 服务端逻辑时间戳（毫秒）
+  int32 liveFansCount = 3; // 当前正在观看自己直播的粉丝数
+}
+
+// 账号登录请求（客户端先调 Portal POST /api/login 拿到 token + gameWsUrl 后发送；首次自动建档）
+message PlayerLoginReq {
+  LoginType loginType = 1; // 登录方式（LOGIN_TYPE_ACCOUNT）
+  string loginName = 2;    // 登录账号名
+  string token = 3;        // Portal 签发的短期签名票据
+}
+message PlayerLoginResp {
+  ErrorCode code = 1;                        // 错误码
+  PlayerProfile profile = 2;                 // 玩家全量档案（含出战英雄、已解锁英雄、背包）
+  repeated int32 rewardFreeCoinList = 3;     // 今日已免费领取金币档位下标列表
+  repeated int32 signInDays = 4;             // 本周已签到天数列表（1..7）
+  repeated int32 drawIndexList = 5;          // 今日已抽奖命中下标列表
+  repeated int32 dailyTaskList = 6;          // 每日活跃 7 个任务当前进度
+  repeated BoxRewardInfo dailyBoxRewardList = 7; // 1..7 号活跃宝箱领奖状态
+  repeated RankUserEntry topActiveRanks = 8; // 活跃榜前 10 名摘要（大厅主界面展示）
+  int64 activeRoomId = 9;                    // 若存在未结束对局/房间，返回房间 ID 供自动重连
+  int64 serverTimeMs = 10;                   // 服务端当前逻辑时间戳（毫秒）
+}
+
+// 修改昵称/头像/性别请求
+message UpdateProfileReq {
+  string nickname = 1; // 新昵称
+  string avatar = 2;   // 新头像标识
+  int32 gender = 3;    // 性别（0 表示不修改，1男 2女）
+}
+message UpdateProfileResp {
+  ErrorCode code = 1;
+  string nickname = 2;
+  string avatar = 3;
+  int32 gender = 4;
+}
+
+// 玩家资产/属性/道具增量变更推送（对应原 StatusNotify）
+message StatusNotifyPush {
+  repeated StatusChange changes = 1;
+}
+
+// 系统消息提醒推送（对应原 TipsResponse，用于拍卖结算、组队通知等全局提示）
+message TipsPush {
+  int32 tipsType = 1;     // 展示样式类型（Toast / 弹窗 / 跑马灯）
+  string content = 2;     // 提示文本
+  int32 tipsWorkType = 3; // 业务触发类型（拍卖成交/竞拍被超/强解通知等）
+}
+
+// 账号被顶号/封禁/停服踢下线推送
+message AccountKickedPush {
+  LogoutReason reason = 1; // 踢出原因
+  string message = 2;      // 提示文案
+}
+
+// 分布式逻辑时钟同步推送
+message ClockSyncPush {
+  int64 serverTimeMs = 1; // 最新服务端逻辑时间戳（毫秒）
+  int64 offsetMs = 2;     // 当前逻辑时钟偏移量（毫秒）
+}
+
+////////// 登录相关枚举 //////////
+
+enum LogoutReason {
+  LOGOUT_REASON_NONE = 0;       // 未指定
+  LOGOUT_OTHER_LOGIN = 1;       // 账号在其他设备登录被顶号（支持跨 Game 互踢）
+  LOGOUT_SERVER_SHUTDOWN = 2;   // 服务器停服维护
+  LOGOUT_HEARTBEAT_TIMEOUT = 3; // 心跳超时断开
+  LOGOUT_ADMIN_KICK = 4;        // Insight 运维后台强制踢下线或封禁
+}

@@ -1,0 +1,116 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "e150619a-9dfd-41ad-922b-b040f86f2960",
+  "files": [
+    "__original-animation-0.bin"
+  ],
+  "subMetas": {
+    "73b7f": {
+      "importer": "gltf-animation",
+      "uuid": "e150619a-9dfd-41ad-922b-b040f86f2960@73b7f",
+      "displayName": "",
+      "id": "73b7f",
+      "name": "Attack3.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 1,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 0.6666666865348816
+        },
+        "events": [
+          {
+            "func": "PlayEffect",
+            "params": [
+              "attack3"
+            ],
+            "frame": 0,
+            "x": -8
+          },
+          {
+            "func": "PlaySound",
+            "params": [
+              "JianXian/attack2_3"
+            ],
+            "frame": 0,
+            "x": -8
+          }
+        ]
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "158fe": {
+      "importer": "gltf-scene",
+      "uuid": "e150619a-9dfd-41ad-922b-b040f86f2960@158fe",
+      "displayName": "",
+      "id": "158fe",
+      "name": "Attack3.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Take 001",
+        "duration": 0.6666666865348816,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Attack3",
+            "from": 0,
+            "to": 0.6666666865348816,
+            "wrapMode": 1,
+            "previousId": "73b7f"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "e150619a-9dfd-41ad-922b-b040f86f2960@158fe"
+      ]
+    }
+  }
+}

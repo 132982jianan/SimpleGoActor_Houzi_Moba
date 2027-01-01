@@ -1,0 +1,472 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "908a7f1f-b298-4625-8302-015b69689589",
+  "files": [
+    "__original-animation-0.bin"
+  ],
+  "subMetas": {
+    "56235": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@56235",
+      "displayName": "",
+      "id": "56235",
+      "name": "sp_Jidi_11.mesh",
+      "userData": {
+        "gltfIndex": 9,
+        "triangleCount": 20
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "65785": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@65785",
+      "displayName": "",
+      "id": "65785",
+      "name": "sp_Jidi_03.mesh",
+      "userData": {
+        "gltfIndex": 2,
+        "triangleCount": 52
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "449ea": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@449ea",
+      "displayName": "",
+      "id": "449ea",
+      "name": "sp_Jidi_14.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 454
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "af3bc": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@af3bc",
+      "displayName": "",
+      "id": "af3bc",
+      "name": "sp_Jidi_15.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 28
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "754b3": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@754b3",
+      "displayName": "",
+      "id": "754b3",
+      "name": "sp_Jidi_04.mesh",
+      "userData": {
+        "gltfIndex": 3,
+        "triangleCount": 60
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a387c": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@a387c",
+      "displayName": "",
+      "id": "a387c",
+      "name": "sp_Jidi_05.mesh",
+      "userData": {
+        "gltfIndex": 4,
+        "triangleCount": 52
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0b90f": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@0b90f",
+      "displayName": "",
+      "id": "0b90f",
+      "name": "sp_Jidi_07.mesh",
+      "userData": {
+        "gltfIndex": 5,
+        "triangleCount": 48
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e0e1f": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@e0e1f",
+      "displayName": "",
+      "id": "e0e1f",
+      "name": "sp_Jidi_01.mesh",
+      "userData": {
+        "gltfIndex": 6,
+        "triangleCount": 100
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c5a79": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@c5a79",
+      "displayName": "",
+      "id": "c5a79",
+      "name": "sp_Jidi_09.mesh",
+      "userData": {
+        "gltfIndex": 7,
+        "triangleCount": 38
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "834b2": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@834b2",
+      "displayName": "",
+      "id": "834b2",
+      "name": "sp_Jidi_10.mesh",
+      "userData": {
+        "gltfIndex": 8,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "13c4c": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@13c4c",
+      "displayName": "",
+      "id": "13c4c",
+      "name": "sp_Jidi_12.mesh",
+      "userData": {
+        "gltfIndex": 10,
+        "triangleCount": 38
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ddb41": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@ddb41",
+      "displayName": "",
+      "id": "ddb41",
+      "name": "sp_Jidi_13.mesh",
+      "userData": {
+        "gltfIndex": 11,
+        "triangleCount": 180
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9565a": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@9565a",
+      "displayName": "",
+      "id": "9565a",
+      "name": "sp_Jidi_02.mesh",
+      "userData": {
+        "gltfIndex": 12,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4a08d": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@4a08d",
+      "displayName": "",
+      "id": "4a08d",
+      "name": "sp_Jidi_08.mesh",
+      "userData": {
+        "gltfIndex": 13,
+        "triangleCount": 30
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0a281": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@0a281",
+      "displayName": "",
+      "id": "0a281",
+      "name": "sp_Jidi_16.mesh",
+      "userData": {
+        "gltfIndex": 14,
+        "triangleCount": 60
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "dc647": {
+      "importer": "gltf-mesh",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@dc647",
+      "displayName": "",
+      "id": "dc647",
+      "name": "sp_Jidi_17.mesh",
+      "userData": {
+        "gltfIndex": 15,
+        "triangleCount": 38
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a63a3": {
+      "importer": "gltf-animation",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@a63a3",
+      "displayName": "",
+      "id": "a63a3",
+      "name": "Jidi_001_posun.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 2.799999952316284
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "ace8f": {
+      "importer": "gltf-embeded-image",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@ace8f",
+      "displayName": "",
+      "id": "ace8f",
+      "name": "Map #4.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "f8008": {
+      "importer": "texture",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@f8008",
+      "displayName": "",
+      "id": "f8008",
+      "name": "Map #4.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "908a7f1f-b298-4625-8302-015b69689589@ace8f"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8988e": {
+      "importer": "gltf-material",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@8988e",
+      "displayName": "",
+      "id": "8988e",
+      "name": "Jidi_001.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5ed32": {
+      "importer": "gltf-scene",
+      "uuid": "908a7f1f-b298-4625-8302-015b69689589@5ed32",
+      "displayName": "",
+      "id": "5ed32",
+      "name": "jidi_posui.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "Map #4",
+        "uri": "908a7f1f-b298-4625-8302-015b69689589@ace8f"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Jidi_001_posun",
+        "duration": 2.799999952316284,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Jidi_001_posun",
+            "from": 0,
+            "to": 2.799999952316284,
+            "wrapMode": 2,
+            "previousId": "a63a3"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "908a7f1f-b298-4625-8302-015b69689589@449ea",
+        "908a7f1f-b298-4625-8302-015b69689589@af3bc",
+        "908a7f1f-b298-4625-8302-015b69689589@65785",
+        "908a7f1f-b298-4625-8302-015b69689589@754b3",
+        "908a7f1f-b298-4625-8302-015b69689589@a387c",
+        "908a7f1f-b298-4625-8302-015b69689589@0b90f",
+        "908a7f1f-b298-4625-8302-015b69689589@e0e1f",
+        "908a7f1f-b298-4625-8302-015b69689589@c5a79",
+        "908a7f1f-b298-4625-8302-015b69689589@834b2",
+        "908a7f1f-b298-4625-8302-015b69689589@56235",
+        "908a7f1f-b298-4625-8302-015b69689589@13c4c",
+        "908a7f1f-b298-4625-8302-015b69689589@ddb41",
+        "908a7f1f-b298-4625-8302-015b69689589@9565a",
+        "908a7f1f-b298-4625-8302-015b69689589@4a08d",
+        "908a7f1f-b298-4625-8302-015b69689589@0a281",
+        "908a7f1f-b298-4625-8302-015b69689589@dc647"
+      ],
+      "skeletons": [],
+      "textures": [
+        "908a7f1f-b298-4625-8302-015b69689589@f8008"
+      ],
+      "materials": [
+        "908a7f1f-b298-4625-8302-015b69689589@8988e"
+      ],
+      "scenes": [
+        "908a7f1f-b298-4625-8302-015b69689589@5ed32"
+      ]
+    }
+  }
+}

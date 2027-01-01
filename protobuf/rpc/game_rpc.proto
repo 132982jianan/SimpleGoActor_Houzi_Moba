@@ -1,0 +1,154 @@
+syntax = "proto3";
+
+package simplegoactor.rpc;
+
+option go_package = "simplegoactor/server/common/proto/rpcpb;rpcpb";
+
+// Game 接入与玩家领域服对外跨进程 gRPC 服务（水平可扩展，支持按 gameNodeId 批量扇出 50ms 帧广播）
+service GameRpcService {
+  // 跨 Game 节点同账号顶号互踢或 Insight 后台强制踢下线
+  rpc KickPlayer(GameKickPlayerAsk) returns (GameKickPlayerAnswer);
+  // 远端节点（Room / Center / Insight）向本节点指定在线玩家批量下行推送客户端消息（50ms 帧广播主通道）
+  rpc PushClientMsg(GamePushClientMsgAsk) returns (GamePushClientMsgAnswer);
+  // 对局共识结算完成后由 Room 异步回调 PlayerActor 发奖、加经验/掉落、更新战绩统计与每日任务（幂等）
+  rpc ApplyBattleSettlement(GameApplyBattleSettlementAsk) returns (GameApplyBattleSettlementAnswer);
+  // 拍卖行竞价被超退币、成交发金币/道具、流拍退道具回调（幂等，离线自动转存 db_pending_asset）
+  rpc ApplyAuctionAsset(GameApplyAuctionAssetAsk) returns (GameApplyAuctionAssetAnswer);
+  // 房间/对局/直播结束后通知玩家清理当前房号绑定
+  rpc NotifyRoomEnded(GameNotifyRoomEndedAsk) returns (GameNotifyRoomEndedAnswer);
+  // 玩家被他人关注或取关时同步刷新粉丝数
+  rpc NotifyFansChanged(GameNotifyFansChangedAsk) returns (GameNotifyFansChangedAnswer);
+  // Insight 运维后台修改玩家金币、道具或解锁英雄（经 PlayerActor 串行入账与审计）
+  rpc AdminModifyPlayerAsset(GameAdminModifyPlayerAssetAsk) returns (GameAdminModifyPlayerAssetAnswer);
+  // 同步集群分布式逻辑时钟偏移量
+  rpc SyncClockOffset(GameSyncClockOffsetAsk) returns (GameSyncClockOffsetAnswer);
+  // 查询本 Game 节点实时在线连接与负载指标
+  rpc GetNodeStats(GameGetNodeStatsAsk) returns (GameGetNodeStatsAnswer);
+  // Insight 后台查询在线玩家实时内存摘要
+  rpc GmGetPlayerSummary(GameGmGetPlayerSummaryAsk) returns (GameGmGetPlayerSummaryAnswer);
+}
+
+message GameKickPlayerAsk {
+  string accountKey = 1;
+  int64 playerId = 2;
+  int64 sessionId = 3;
+  int32 logoutReason = 4; // clientpb.LogoutReason
+  string message = 5;
+}
+message GameKickPlayerAnswer {
+  bool ok = 1;
+  string message = 2;
+}
+
+message GamePushClientMsgAsk {
+  repeated int64 playerIds = 1; // 目标在线玩家 ID 列表（空且 broadcast=true 表示本节点全员广播）
+  bool broadcast = 2;
+  int32 msgId = 3;              // clientpb.MsgId
+  bytes body = 4;
+}
+message GamePushClientMsgAnswer {
+  bool ok = 1;
+  int32 pushedCount = 2;
+}
+
+message GameApplyBattleSettlementAsk {
+  int64 playerId = 1;
+  int64 battleId = 2;
+  string idempotentKey = 3;
+  bool isVictory = 4;
+  bool isMvp = 5;
+  int32 kills = 6;
+  int32 deaths = 7;
+  int32 assists = 8;
+  int32 robCartCount = 9;
+  int32 protectCartCount = 10;
+  int32 score = 11;
+  int64 rewardCoin = 12;
+  int32 rewardExp = 13;
+  int32 battleDurationMin = 14;
+  repeated int32 rewardItemIds = 15;
+  repeated int32 rewardItemCounts = 16;
+}
+message GameApplyBattleSettlementAnswer {
+  bool ok = 1;
+}
+
+message GameApplyAuctionAssetAsk {
+  int64 playerId = 1;
+  string idempotentKey = 2;
+  int64 coinDelta = 3;
+  int32 itemId = 4;
+  int32 itemCountDelta = 5;
+  string reason = 6;
+  string tipMessage = 7;
+}
+message GameApplyAuctionAssetAnswer {
+  bool ok = 1;
+}
+
+message GameNotifyRoomEndedAsk {
+  int64 playerId = 1;
+  int64 roomId = 2;
+  bool isLive = 3;
+  string reason = 4;
+}
+message GameNotifyRoomEndedAnswer {
+  bool ok = 1;
+}
+
+message GameNotifyFansChangedAsk {
+  int64 playerId = 1;
+  int32 delta = 2;
+}
+message GameNotifyFansChangedAnswer {
+  bool ok = 1;
+}
+
+message GameAdminModifyPlayerAssetAsk {
+  int64 playerId = 1;
+  int64 coinDelta = 2;
+  int32 itemId = 3;
+  int32 itemCountDelta = 4;
+  int32 unlockHeroId = 5;
+  string operator = 6;
+  string reason = 7;
+}
+message GameAdminModifyPlayerAssetAnswer {
+  bool ok = 1;
+  string message = 2;
+  int64 newCoin = 3;
+}
+
+message GameSyncClockOffsetAsk {
+  int64 offsetMs = 1;
+}
+message GameSyncClockOffsetAnswer {
+  bool ok = 1;
+  int64 serverTimeMs = 2;
+}
+
+message GameGetNodeStatsAsk {
+}
+message GameGetNodeStatsAnswer {
+  int32 nodeId = 1;
+  int32 onlineSessions = 2;
+  int32 onlinePlayers = 3;
+  int64 serverTimeMs = 4;
+}
+
+message GameGmGetPlayerSummaryAsk {
+  int64 playerId = 1;
+}
+message GameGmGetPlayerSummaryAnswer {
+  bool ok = 1;
+  int64 playerId = 2;
+  string loginName = 3;
+  string nickname = 4;
+  int64 coin = 5;
+  int32 selectedHeroId = 6;
+  int32 heroPower = 7;
+  int64 activeRoomId = 8;
+  int32 userStatus = 9;
+  bool online = 10;
+  int64 updatedAt = 11;
+}

@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb;clientpb";
+
+// 统一业务错误码（无通用 MsgErrorPush，全部由各 Resp.code 返回）
+enum ErrorCode {
+  ERROR_CODE_OK = 0;                  // 成功
+  ERROR_CODE_UNKNOWN = 1;             // 未知内部错误
+  ERROR_CODE_INVALID_PARAM = 2;       // 请求参数非法
+  ERROR_CODE_NOT_LOGGED_IN = 3;       // 尚未完成登录
+  ERROR_CODE_SERVICE_UNAVAILABLE = 4; // 远端节点或服务暂不可用
+  ERROR_CODE_CONFIG_NOT_FOUND = 5;    // 策划配置表数据不存在
+
+  // ==================== 1. 登录与玩家档案（100 - 199） ====================
+  LOGIN_INVALID_ACCOUNT = 101;   // 账号名格式不合法
+  LOGIN_TOKEN_INVALID = 102;     // Portal 签发的登录票据无效或已过期
+  LOGIN_ACCOUNT_BLOCKED = 103;   // 账号已被封禁
+  LOGIN_ALREADY_ONLINE = 104;    // 当前会话已登录
+  PROFILE_NICKNAME_INVALID = 105;// 昵称长度不合法或包含违禁词
+  PROFILE_NICKNAME_EXISTS = 106; // 昵称已被其他玩家使用
+
+  // ==================== 2. 英雄与属性强化（200 - 249） ====================
+  HERO_NOT_FOUND = 201;           // 英雄配置不存在
+  HERO_ALREADY_UNLOCKED = 202;    // 该英雄已解锁
+  HERO_NOT_UNLOCKED = 203;        // 尚未解锁该英雄
+  HERO_ALREADY_SELECTED = 204;    // 当前已选中该英雄，无需重复切换
+  HERO_ATTR_PROMOTE_MAX = 205;    // 该维度属性已达强化上限
+  HERO_ATTR_ITEM_INVALID = 206;   // 强化消耗宝石或魔符不合法/不足
+
+  // ==================== 3. 金币、背包与商城（250 - 299） ====================
+  ASSET_COIN_NOT_ENOUGH = 251;    // 金币不足
+  BAG_ITEM_NOT_ENOUGH = 252;      // 背包道具数量不足或不存在
+  BAG_GRID_FULL = 253;            // 背包格子已满
+  SHOP_NOT_OPEN = 254;            // 商店或商品未上架
+  BAG_ITEM_CANNOT_SELL = 255;     // 该道具不可出售
+
+  // ==================== 4. 拍卖行系统（300 - 349） ====================
+  AUCTION_PRICE_TOO_LOW = 301;    // 挂拍价低于道具回收底价
+  AUCTION_LIST_FULL = 302;        // 全服拍卖行在拍数量已达上限
+  AUCTION_ALREADY_LISTED = 303;   // 您已有正在拍卖中的道具
+  AUCTION_NOT_FOUND = 304;        // 拍品不存在或已结束
+  AUCTION_SELF_BID = 305;         // 不能出价自己挂拍的道具
+  AUCTION_ALREADY_HIGHEST = 306;  // 当前您已是最高出价者
+  AUCTION_BID_TOO_LOW = 307;      // 出价必须严格大于竞拍底价/当前现价
+
+  // ==================== 5. 社交与聊天（350 - 399） ====================
+  FOLLOW_SELF_FORBIDDEN = 351;    // 不能关注自己
+  FOLLOW_TARGET_NOT_FOUND = 352;  // 目标玩家不存在
+  CHAT_CONTENT_INVALID = 353;     // 聊天内容为空或超长
+  CHAT_TARGET_OFFLINE = 354;      // 私聊对象不存在
+  CHAT_NOT_IN_ROOM = 355;         // 未在房间/对局/直播间内，无法发送房间频道消息
+
+  // ==================== 6. 组队房间与匹配（400 - 499） ====================
+  ROOM_NOT_FOUND = 401;           // 房间不存在或已关闭
+  ROOM_ALREADY_IN_ROOM = 402;     // 当前已在房间或对局中
+  ROOM_NOT_IN_ROOM = 403;         // 当前不在任何房间内
+  ROOM_NOT_OWNER = 404;           // 仅房主可执行该操作（踢人/审批/开局）
+  ROOM_TEAM_FULL = 405;           // 目标阵营人数已满（每队最多 3 人）
+  ROOM_ALREADY_GAMING = 406;      // 房间已进入战斗中，无法加入/踢人
+  ROOM_TARGET_BUSY = 407;         // 对方当前离线或正在房间/对局中
+  MATCH_ALREADY_MATCHING = 408;   // 已在匹配队列中
+  MATCH_NOT_MATCHING = 409;       // 当前未在匹配队列中
+  MATCH_CANNOT_CANCEL = 410;      // 匹配即将锁定开局，暂时无法取消
+
+  // ==================== 7. 战斗与直播观战（500 - 599） ====================
+  BATTLE_NOT_FOUND = 501;         // 战斗对局不存在或已结束
+  BATTLE_ALREADY_OVER = 502;      // 对局已结算
+  LIVE_TARGET_NOT_GAMING = 503;   // 目标玩家当前未处于对战中，无法进入直播
+  LIVE_ALREADY_WATCHING = 504;    // 当前已在观看直播中
+  LIVE_NOT_WATCHING = 505;        // 当前未在观看直播
+
+  // ==================== 8. 活跃运营与战绩（600 - 699） ====================
+  ACTIVITY_ALREADY_CLAIMED = 601; // 该档位奖励今日/本周已领取
+  ACTIVITY_NOT_REACHED = 602;     // 活跃度或条件尚未达成
+  SIGN_IN_INVALID_DAY = 603;      // 签到/补签天数非法或已签到
+  DRAW_LIMIT_REACHED = 604;       // 今日抽奖次数已用完
+  HISTORY_NOT_FOUND = 605;        // 历史战绩记录不存在
+}

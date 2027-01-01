@@ -1,0 +1,78 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "1319662e-51d7-4c18-bc89-0b1ebf8ff198",
+  "files": [],
+  "subMetas": {
+    "e19c3": {
+      "importer": "gltf-mesh",
+      "uuid": "1319662e-51d7-4c18-bc89-0b1ebf8ff198@e19c3",
+      "displayName": "",
+      "id": "e19c3",
+      "name": "cjz_banhu04.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 364
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8c5da": {
+      "importer": "gltf-scene",
+      "uuid": "1319662e-51d7-4c18-bc89-0b1ebf8ff198@8c5da",
+      "displayName": "",
+      "id": "8c5da",
+      "name": "cjz_banhu04.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "1319662e-51d7-4c18-bc89-0b1ebf8ff198@e19c3"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "1319662e-51d7-4c18-bc89-0b1ebf8ff198@8c5da"
+      ]
+    }
+  }
+}

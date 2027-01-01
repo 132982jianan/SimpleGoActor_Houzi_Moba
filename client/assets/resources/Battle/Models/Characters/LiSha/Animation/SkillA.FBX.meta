@@ -1,0 +1,139 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "9f6451c0-6df2-4d94-8f81-883ac57a4f6d",
+  "files": [
+    "__original-animation-0.bin"
+  ],
+  "subMetas": {
+    "73b7f": {
+      "importer": "gltf-animation",
+      "uuid": "9f6451c0-6df2-4d94-8f81-883ac57a4f6d@73b7f",
+      "displayName": "",
+      "id": "73b7f",
+      "name": "SkillA.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 1,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 1.600000023841858
+        },
+        "events": [
+          {
+            "func": "PlaySound",
+            "params": [
+              "LiSha/skill1"
+            ],
+            "frame": 0.3,
+            "x": 31.08333333333333
+          },
+          {
+            "frame": 0.3,
+            "func": "PlayEffect",
+            "params": [
+              "skill1_shifa"
+            ]
+          },
+          {
+            "func": "PlayEffect",
+            "params": [
+              "skill1_shifa"
+            ],
+            "frame": 0.6,
+            "x": 64.58333333333333
+          },
+          {
+            "frame": 0.9,
+            "func": "PlayEffect",
+            "params": [
+              "skill1_shifa"
+            ],
+            "x": 98.08333333333333
+          },
+          {
+            "frame": 1.2,
+            "func": "PlayEffect",
+            "params": [
+              "skill1_shifa"
+            ],
+            "x": 131.58333333333331
+          }
+        ]
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "bb8f0": {
+      "importer": "gltf-scene",
+      "uuid": "9f6451c0-6df2-4d94-8f81-883ac57a4f6d@bb8f0",
+      "displayName": "",
+      "id": "bb8f0",
+      "name": "SkillA.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Take 001",
+        "duration": 1.600000023841858,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "SkillA",
+            "from": 0,
+            "to": 1.600000023841858,
+            "wrapMode": 1,
+            "previousId": "73b7f"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "9f6451c0-6df2-4d94-8f81-883ac57a4f6d@bb8f0"
+      ]
+    }
+  }
+}

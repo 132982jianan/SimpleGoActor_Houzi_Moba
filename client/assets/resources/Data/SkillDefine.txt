@@ -1,0 +1,610 @@
+{
+  "1": {
+    "101": {
+      "ID": 101,
+      "Name": "普通攻击",
+      "Description": "一段",
+      "Sketch": "伤害",
+      "Type": "Normal",
+      "CastTarget": "RangeTarget",
+      "isNoTargetCast": true,
+      "CastRange": 1.6,
+      "ActionTime": 500,
+      "CastTime": 300,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "CD": 600,
+      "ParentSkillId": 101,
+      "SegmentsNum": 1,
+      "SegmentsTime": 1500,
+      "DamageShapeType": "sector",
+      "AngleRange": 120,
+      "SkillAnim": "Attack",
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.1
+    },
+    "111": {
+      "ID": 111,
+      "Name": "普通攻击",
+      "Description": "二段",
+      "Sketch": "伤害",
+      "Type": "Normal",
+      "CastTarget": "RangeTarget",
+      "isNoTargetCast": true,
+      "CastRange": 2.0,
+      "ActionTime": 500,
+      "CastTime": 300,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "CD": 600,
+      "ParentSkillId": 101,
+      "SegmentsNum": 2,
+      "SegmentsTime": 1500,
+      "DamageShapeType": "sector",
+      "AngleRange": 120,
+      "SkillAnim": "Attack2",
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.15
+    },
+    "102": {
+      "ID": 102,
+      "Name": "剑刃回旋",
+      "Description": "舞起具有破坏性力量的剑刃，可移动对周围的敌人造成伤害，持续3s。",
+      "Icon": "jianXian_skill_01",
+      "Sketch": "伤害",
+      "Type": "Skill1",
+      "CastTarget": "RangeTarget",
+      "isNoTargetCast": true,
+      "CastRange": 1.6,
+      "ActionTime": 4000,
+      "CastTime": 0,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "isCanMove": true,
+      "CD": 8000,
+      "SkillAnim": "SkillA",
+      "Duration": 4000,
+      "Interval": 500,
+      "ATTFator": 0.2
+    },
+    "103": {
+      "ID": 103,
+      "Name": "发起冲锋",
+      "Description": "向前方冲锋，击退被穿刺的敌人",
+      "Icon": "jianXian_skill_02",
+      "Sketch": "控制",
+      "Type": "Skill2",
+      "CastTarget": "StraightLine",
+      "CastRange": 5.0,
+      "ActionTime": 500,
+      "CastTime": 0,
+      "isDisplacement": true,
+      "isTuiKai": true,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "CD": 6000,
+      "Bullet": true,
+      "RealDetection": true,
+      "MultipleHit": true,
+      "BulletWidth": 1.2,
+      "BulletHeight": 1.0,
+      "BulletSpeed": 6.0,
+      "SkillAnim": "SkillB",
+      "HitTimes": [
+        0
+      ],
+      "Buff": [
+        12
+      ],
+      "ATTFator": 0.15
+    },
+    "104": {
+      "ID": 104,
+      "Name": "旋风怒斩",
+      "Description": "使出蛮荒之力旋转剑刃并力劈大地击飞敌人且对范围内目标造成大量伤害。",
+      "Icon": "jianXian_skill_03",
+      "Sketch": "伤害",
+      "Type": "Skill3",
+      "CastTarget": "RangeTarget",
+      "isNoTargetCast": true,
+      "CastRange": 1.6,
+      "ActionTime": 1400,
+      "CastTime": 0,
+      "CD": 8000,
+      "SkillAnim": "SkillC",
+      "Duration": 1250,
+      "Interval": 300,
+      "HitTimes": [
+        0,
+        200
+      ],
+      "SubSkillIds": [
+        105
+      ],
+      "ATTFator": 0.2
+    },
+    "105": {
+      "ID": 105,
+      "Name": "旋风怒斩",
+      "Description": "子技能一",
+      "CastTarget": "RangeTarget",
+      "PositionOffset": 0.6,
+      "isNoTargetCast": true,
+      "CastRange": 1.6,
+      "ActionTime": 350,
+      "CastTime": 0,
+      "CD": 1000,
+      "HitTimes": [
+        300
+      ],
+      "Buff": [
+        11
+      ],
+      "ATTFator": 0.25
+    }
+  },
+  "2": {
+    "201": {
+      "ID": 201,
+      "Name": "普通攻击",
+      "Description": "一段",
+      "Sketch": "伤害",
+      "Type": "Normal",
+      "CastTarget": "RangeTarget",
+      "CastRange": 5.4,
+      "ActionTime": 633,
+      "CastTime": 100,
+      "BlowsNum": 1,
+      "isTowardTarget": true,
+      "CD": 700,
+      "ParentSkillId": 201,
+      "SegmentsNum": 1,
+      "SegmentsTime": 1500,
+      "Bullet": true,
+      "BulletWidth": 0.4,
+      "BulletHeight": 0.4,
+      "BulletSpeed": 5.0,
+      "BulletResource": "attack_Bullet",
+      "SkillAnim": "Attack",
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.1
+    },
+    "211": {
+      "ID": 211,
+      "Name": "普通攻击",
+      "Description": "二段",
+      "Sketch": "伤害",
+      "Type": "Normal",
+      "CastTarget": "RangeTarget",
+      "CastRange": 5.4,
+      "ActionTime": 633,
+      "CastTime": 100,
+      "BlowsNum": 1,
+      "isTowardTarget": true,
+      "CD": 700,
+      "ParentSkillId": 201,
+      "SegmentsNum": 2,
+      "SegmentsTime": 1500,
+      "Bullet": true,
+      "BulletWidth": 0.4,
+      "BulletHeight": 0.4,
+      "BulletSpeed": 5.0,
+      "BulletResource": "attack_Bullet",
+      "SkillAnim": "Attack2",
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.15
+    },
+    "202": {
+      "ID": 202,
+      "Name": "火龙喷发",
+      "Description": "在目标区域召唤火龙，龙炎喷出使范围内的敌人受到伤害并降低30%治疗结果，持续3秒。",
+      "Icon": "huoZhiNaNa_skill01",
+      "Sketch": "伤害",
+      "Type": "Skill1",
+      "CastTarget": "SelectedRange",
+      "isNoTargetCast": true,
+      "CastRange": 5.0,
+      "ActionTime": 1000,
+      "CastTime": 350,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "CD": 5000,
+      "AOERange": 1.4,
+      "AOEEffect": "skill1_range",
+      "SkillAnim": "SkillA",
+      "HitTimes": [
+        0
+      ],
+      "Buff": [
+        32
+      ],
+      "ATTFator": 0.2
+    },
+    "203": {
+      "ID": 203,
+      "Name": "灵动火球",
+      "Description": "向目标释放一个火球，火球会在不同敌人间跳跃，使敌人受到伤害且第一个敌人被晕眩1.5s。",
+      "Icon": "huoZhiNaNa_skill02",
+      "Sketch": "伤害",
+      "Type": "Skill2",
+      "CastTarget": "RangeTarget",
+      "CastRange": 4.5,
+      "ActionTime": 833,
+      "CastTime": 0,
+      "BlowsNum": -1,
+      "HitNum": 3,
+      "isTowardTarget": true,
+      "CD": 8000,
+      "DamageShapeType": "sector",
+      "AngleRange": 120,
+      "Bullet": true,
+      "BulletWidth": 0.2,
+      "BulletHeight": 0.2,
+      "BulletSpeed": 5.0,
+      "BulletResource": "skill2_qiu",
+      "SkillAnim": "SkillB",
+      "HitTimes": [
+        0
+      ],
+      "Buff": [
+        33
+      ],
+      "BuffIsFirstPerson": true,
+      "ATTFator": 0.25,
+      "DamageIncreasePercent": 5.0
+    },
+    "204": {
+      "ID": 204,
+      "Name": "烈焰激光",
+      "Description": "向摇杆方向持续释放烈焰激光，使触碰到的敌人受到伤害，持续4s。",
+      "Icon": "huoZhiNaNa_skill03",
+      "Sketch": "伤害",
+      "Type": "Skill3",
+      "CastTarget": "StraightLine",
+      "PositionOffset": 3.75,
+      "isNoTargetCast": true,
+      "CastRange": 7.5,
+      "ActionTime": 3600,
+      "CastTime": 0,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "isCanRotate": true,
+      "CD": 8000,
+      "DamageShapeType": "rect",
+      "BulletWidth": 0.75,
+      "BulletHeight": 7.5,
+      "SkillAnim": "SkillC",
+      "Duration": 3200,
+      "Interval": 400,
+      "HitTimes": [
+        0
+      ],
+      "HitEffect": "skill3_hit",
+      "HitHeightScale": 0.8,
+      "ATTFator": 0.2
+    }
+  },
+  "3": {
+    "301": {
+      "ID": 301,
+      "Name": "普通攻击",
+      "Description": "一段",
+      "Sketch": "伤害",
+      "Type": "Normal",
+      "CastTarget": "RangeTarget",
+      "CastRange": 5.0,
+      "ActionTime": 200,
+      "CastTime": 100,
+      "BlowsNum": 1,
+      "isTowardTarget": true,
+      "CD": 900,
+      "ParentSkillId": 301,
+      "SegmentsNum": 1,
+      "SegmentsTime": 1500,
+      "Bullet": true,
+      "BulletWidth": 0.4,
+      "BulletHeight": 1.0,
+      "BulletSpeed": 5.0,
+      "BulletResource": "attack_Bullet",
+      "SkillAnim": "Attack",
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.1
+    },
+    "311": {
+      "ID": 311,
+      "Name": "普通攻击",
+      "Description": "二段",
+      "Sketch": "伤害",
+      "Type": "Normal",
+      "CastTarget": "RangeTarget",
+      "CastRange": 5.0,
+      "ActionTime": 200,
+      "CastTime": 100,
+      "BlowsNum": 1,
+      "isTowardTarget": true,
+      "CD": 900,
+      "ParentSkillId": 301,
+      "SegmentsNum": 2,
+      "SegmentsTime": 1500,
+      "Bullet": true,
+      "BulletWidth": 0.4,
+      "BulletHeight": 1.0,
+      "BulletSpeed": 5.0,
+      "BulletResource": "attack_Bullet",
+      "SkillAnim": "Attack2",
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.1
+    },
+    "302": {
+      "ID": 302,
+      "Name": "精灵魔法",
+      "Description": "召唤精灵魔法的力量，使自己增加攻击速度，一次性射出大量箭矢，对目标持续造成4次伤害并减速30%，持续2s。",
+      "Icon": "jingLingLiSha_skill01",
+      "Sketch": "减速",
+      "Type": "Skill1",
+      "CastTarget": "StraightLine",
+      "isNoTargetCast": true,
+      "CastRange": 5.0,
+      "ActionTime": 1600,
+      "CastTime": 0,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "CD": 5000,
+      "Bullet": true,
+      "RealDetection": true,
+      "BulletWidth": 0.4,
+      "BulletHeight": 1.0,
+      "BulletSpeed": 5.0,
+      "BulletResource": "attack_Bullet",
+      "BulletAngles": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "DelayTimes": [
+        [
+          300,
+          600,
+          900,
+          1200
+        ]
+      ],
+      "SkillAnim": "SkillA",
+      "HitTimes": [
+        0
+      ],
+      "Buff": [
+        24,
+        34
+      ],
+      "ATTFator": 0.15
+    },
+    "303": {
+      "ID": 303,
+      "Name": "暗影闪现",
+      "Description": "向摇杆方向闪现一段距离。",
+      "Icon": "jingLingLiSha_skill02",
+      "Sketch": "闪现",
+      "Type": "Skill2",
+      "CastTarget": "Dir",
+      "isNoTargetCast": true,
+      "CastRange": 5.0,
+      "ActionTime": 50,
+      "CastTime": 0,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "CD": 8000,
+      "SkillAnim": "SkillB",
+      "HitTimes": [
+        0
+      ],
+      "DisappearEffect": "skill2_Disappear",
+      "AppearEffect": "skill2_Appear",
+      "Buff": [
+        14
+      ]
+    },
+    "304": {
+      "ID": 304,
+      "Name": "天使之箭",
+      "Description": "向目标射出天使之箭，使触碰到的第一个目标及周围的敌人受到伤害并晕眩，持续2s。",
+      "Icon": "jingLingLiSha_skill03",
+      "Sketch": "伤害",
+      "Type": "Skill3",
+      "CastTarget": "StraightLine",
+      "isNoTargetCast": true,
+      "isMinimapShow": true,
+      "CastRange": 7.0,
+      "ActionTime": 800,
+      "CastTime": 0,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "CD": 8000,
+      "Bullet": true,
+      "RealDetection": true,
+      "BulletWidth": 0.8,
+      "BulletHeight": 2.0,
+      "BulletSpeed": 5.0,
+      "BulletResource": "skill3_Bullet",
+      "SkillAnim": "SkillC",
+      "HitTimes": [
+        0
+      ],
+      "HitEffect": "skill3_hit",
+      "HitHeightScale": 0.8,
+      "Buff": [
+        36
+      ],
+      "ATTFator": 0.12
+    }
+  },
+  "0": {
+    "-100": {
+      "ID": -100,
+      "Name": "回城",
+      "Description": "回城",
+      "Sketch": "回城",
+      "Type": "HuiCheng",
+      "CastTarget": "Buff",
+      "isNoTargetCast": true,
+      "ActionTime": 0,
+      "CastTime": 0,
+      "CD": 0,
+      "Buff": [
+        37
+      ]
+    }
+  },
+  "-1": {
+    "-101": {
+      "ID": -101,
+      "Name": "ai自动",
+      "Description": "ai自动",
+      "Sketch": "自动",
+      "Type": "ZiDong",
+      "CastTarget": "Buff",
+      "isNoTargetCast": true,
+      "ActionTime": 0,
+      "CastTime": 0,
+      "CD": 0,
+      "Buff": [
+        38
+      ]
+    }
+  },
+  "3003": {
+    "30031": {
+      "ID": 30031,
+      "Name": "普通攻击",
+      "Description": "狼蛛伸起前爪向目标挥去",
+      "Type": "Normal",
+      "CastTarget": "RangeTarget",
+      "CastRange": 0.4,
+      "ActionTime": 1000,
+      "CastTime": 300,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "CD": 3000,
+      "DamageShapeType": "sector",
+      "AngleRange": 30,
+      "SkillAnim": "Attack",
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.2
+    }
+  },
+  "3004": {
+    "30041": {
+      "ID": 30041,
+      "Name": "普通攻击",
+      "Description": "爆爆龙向前方吐出一颗法球",
+      "Type": "Normal",
+      "CastTarget": "RangeTarget",
+      "CastRange": 3.5,
+      "ActionTime": 1200,
+      "CastTime": 150,
+      "BlowsNum": 1,
+      "isTowardTarget": true,
+      "CD": 3000,
+      "Bullet": true,
+      "BulletWidth": 0.2,
+      "BulletHeight": 0.2,
+      "BulletSpeed": 4.0,
+      "BulletResource": "attack_Bullet",
+      "SkillAnim": "Attack",
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.2
+    }
+  },
+  "7000": {
+    "70001": {
+      "ID": 70001,
+      "Name": "普通攻击",
+      "Description": "巨龙向前方持续吐火，使触碰到的敌人受到伤害，持续3s。",
+      "Type": "Normal",
+      "CastTarget": "Sector",
+      "CastRange": 12.0,
+      "ActionTime": 4000,
+      "CastTime": 700,
+      "BlowsNum": -1,
+      "isTowardTarget": true,
+      "isCanRotate": true,
+      "CD": 8000,
+      "DamageShapeType": "sector",
+      "AngleRange": 15,
+      "SkillAnim": "Attack",
+      "Duration": 3100,
+      "Interval": 350,
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.2
+    }
+  },
+  "5000": {
+    "50001": {
+      "ID": 50001,
+      "Name": "普通攻击",
+      "Description": "防御塔释放追踪导弹攻击目标",
+      "Type": "Normal",
+      "CastTarget": "RangeTarget",
+      "CastRange": 7.0,
+      "ActionTime": 1200,
+      "CastTime": 150,
+      "BlowsNum": 1,
+      "CD": 2500,
+      "Bullet": true,
+      "BulletWidth": 0.4,
+      "BulletHeight": 0.4,
+      "BulletSpeed": 4.0,
+      "BulletResource": "bullet",
+      "SkillAnim": "Attack",
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.2
+    }
+  },
+  "6000": {
+    "60001": {
+      "ID": 60001,
+      "Name": "普通攻击",
+      "Description": "水晶释放追踪导弹攻击目标",
+      "Type": "Normal",
+      "CastTarget": "RangeTarget",
+      "CastRange": 7.0,
+      "ActionTime": 1200,
+      "CastTime": 150,
+      "BlowsNum": 1,
+      "CD": 2500,
+      "Bullet": true,
+      "BulletWidth": 0.4,
+      "BulletHeight": 0.4,
+      "BulletSpeed": 4.0,
+      "BulletResource": "bullet",
+      "SkillAnim": "Attack",
+      "HitTimes": [
+        0
+      ],
+      "ATTFator": 0.2
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "9bd55b8e-2424-4f7a-a899-e2b869425e8b",
+  "files": [],
+  "subMetas": {
+    "8f737": {
+      "importer": "gltf-mesh",
+      "uuid": "9bd55b8e-2424-4f7a-a899-e2b869425e8b@8f737",
+      "displayName": "",
+      "id": "8f737",
+      "name": "ice_11.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 22
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a19b6": {
+      "importer": "gltf-scene",
+      "uuid": "9bd55b8e-2424-4f7a-a899-e2b869425e8b@a19b6",
+      "displayName": "",
+      "id": "a19b6",
+      "name": "ice_11.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "9bd55b8e-2424-4f7a-a899-e2b869425e8b@8f737"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "9bd55b8e-2424-4f7a-a899-e2b869425e8b@a19b6"
+      ]
+    }
+  }
+}

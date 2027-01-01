@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "宝石",
+    "description": "宝石",
+    "status": 1
+  },
+  {
+    "id": 2,
+    "name": "竞技",
+    "description": "竞技",
+    "status": 1
+  },
+  {
+    "id": 3,
+    "name": "其他",
+    "description": "其他",
+    "status": 1
+  }
+]

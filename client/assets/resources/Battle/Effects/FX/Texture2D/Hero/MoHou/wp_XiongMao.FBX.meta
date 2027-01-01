@@ -1,0 +1,146 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "571eaee6-2831-45b8-84bc-13e74b993521",
+  "files": [],
+  "subMetas": {
+    "d214a": {
+      "importer": "gltf-mesh",
+      "uuid": "571eaee6-2831-45b8-84bc-13e74b993521@d214a",
+      "displayName": "",
+      "id": "d214a",
+      "name": "wp_XiongMao.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 864
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d6386": {
+      "importer": "gltf-embeded-image",
+      "uuid": "571eaee6-2831-45b8-84bc-13e74b993521@d6386",
+      "displayName": "",
+      "id": "d6386",
+      "name": "Map #8.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "a0427": {
+      "importer": "texture",
+      "uuid": "571eaee6-2831-45b8-84bc-13e74b993521@a0427",
+      "displayName": "",
+      "id": "a0427",
+      "name": "Map #8.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "571eaee6-2831-45b8-84bc-13e74b993521@d6386"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "25bad": {
+      "importer": "gltf-material",
+      "uuid": "571eaee6-2831-45b8-84bc-13e74b993521@25bad",
+      "displayName": "",
+      "id": "25bad",
+      "name": "XiongMao_001.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "114e4": {
+      "importer": "gltf-scene",
+      "uuid": "571eaee6-2831-45b8-84bc-13e74b993521@114e4",
+      "displayName": "",
+      "id": "114e4",
+      "name": "wp_XiongMao.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "Map #8",
+        "uri": "571eaee6-2831-45b8-84bc-13e74b993521@d6386"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "571eaee6-2831-45b8-84bc-13e74b993521@d214a"
+      ],
+      "skeletons": [],
+      "textures": [
+        "571eaee6-2831-45b8-84bc-13e74b993521@a0427"
+      ],
+      "materials": [
+        "571eaee6-2831-45b8-84bc-13e74b993521@25bad"
+      ],
+      "scenes": [
+        "571eaee6-2831-45b8-84bc-13e74b993521@114e4"
+      ]
+    }
+  }
+}

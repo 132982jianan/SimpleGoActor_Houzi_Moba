@@ -1,0 +1,78 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "01817687-f522-4a03-9650-ebe8cf928aee",
+  "files": [],
+  "subMetas": {
+    "bd72d": {
+      "importer": "gltf-mesh",
+      "uuid": "01817687-f522-4a03-9650-ebe8cf928aee@bd72d",
+      "displayName": "",
+      "id": "bd72d",
+      "name": "Cross_Plane003.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 4
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a1395": {
+      "importer": "gltf-scene",
+      "uuid": "01817687-f522-4a03-9650-ebe8cf928aee@a1395",
+      "displayName": "",
+      "id": "a1395",
+      "name": "Cross_Plane003.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "01817687-f522-4a03-9650-ebe8cf928aee@bd72d"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "01817687-f522-4a03-9650-ebe8cf928aee@a1395"
+      ]
+    }
+  }
+}

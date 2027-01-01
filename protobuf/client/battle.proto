@@ -1,0 +1,154 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb;clientpb";
+
+import "client/common.proto";
+import "client/error.proto";
+
+// ==================== 1. 战斗加载与开战同步 ====================
+
+// 上报客户端战斗场景加载进度请求（0..100，无须单独 Resp，直接通过 BATTLE_PERCENT_PUSH 广播）
+message BattlePercentReq {
+  int32 percent = 1; // 当前加载百分比（0..100）
+}
+
+// 广播房间内全部玩家加载进度推送
+message BattlePercentPush {
+  repeated PlayerLoadPercent userPercents = 1; // 各成员进度
+  bool allUserLoadSuccess = 2;                 // 是否全员加载至 100%
+}
+
+// 客户端加载完成就绪等待正式开战请求
+message BattleStartReadyReq {
+}
+
+// 广播全员就绪（或等待超时）正式开启 50ms 帧同步推送
+message BattleStartPush {
+  int64 startTimeMs = 1; // 服务端正式开战逻辑时间戳（毫秒）
+  int32 randomSeed = 2;  // 确认随机数种子
+}
+
+// ==================== 2. 50ms（20fps）锁步帧同步与补帧 ====================
+
+// 单条玩家帧输入指令（对应原 BattleMessage.FrameHandle）
+message FrameHandle {
+  int64 playerId = 1;  // 操作玩家 ID
+  int32 opt = 2;       // 操作类型 OptType（摇杆移动/普攻/技能1..4/竞技道具/回城等）
+  int32 optValue1 = 3; // 参数 1
+  int32 optValue2 = 4; // 参数 2
+  int32 optValue3 = 5; // 参数 3
+  int32 optValue4 = 6; // 参数 4
+}
+
+// 单个玩家在同一逻辑帧内的操作集合
+message UserFrameHandle {
+  repeated FrameHandle frameHandles = 1;
+}
+
+// 单个逻辑帧完整数据包（用于实时帧广播、断线补帧与直播帧）
+message FrameBucket {
+  int32 frame = 1;                              // 逻辑帧号（0 起递增）
+  map<int64, UserFrameHandle> userFrameMap = 2; // key=playerId, value=该玩家本帧指令集
+}
+
+// 客户端上报本帧操作输入请求（高频上行，异步转发至 MobaRoomActor 无 Resp）
+message BattleFrameInputReq {
+  FrameHandle frameHandle = 1;
+}
+
+// 服务端每 50ms 定时广播当前逻辑帧全员操作输入推送
+message BattleFramePush {
+  int32 frame = 1;                              // 当前逻辑帧号
+  map<int64, UserFrameHandle> userFrameMap = 2; // 本帧全部有效输入（空帧可为空 map）
+}
+
+// 断线重连请求补帧（endFrame=-1 表示补至当前最新帧）
+message BattleRepairFrameReq {
+  int32 startFrame = 1; // 起始帧号（含）
+  int32 endFrame = 2;   // 结束帧号（-1 表示全部剩余帧）
+}
+
+// 服务端分批下发历史补帧数据推送
+message BattleRepairFramePush {
+  repeated FrameBucket frames = 1; // 本批次帧数据（默认每批最多 100 帧）
+  bool isFinished = 2;             // true 表示本轮补帧已全部发送完毕
+}
+
+// ==================== 3. 战内比分、弹幕统计与共识结算 ====================
+
+// 上报当前实时比分请求（供大厅关注/直播列表展示）
+message BattleUploadScoreReq {
+  string scoreText = 1; // 如 "5:3"
+}
+
+// 查询当前对局内双方队伍成员的弹幕统计请求
+message BattleTeamInfoReq {
+}
+message BattleTeamInfoResp {
+  ErrorCode code = 1;
+  repeated TeamBarrageInfo teamInfos = 2;
+}
+
+// 对局结束上报共识结算数据请求（合并原 Battle.GameOver + Game.GameOver2）
+message BattleGameOverReq {
+  string summaryData = 1; // 校验用对局结果摘要 JSON（胜负/各人 KDA/评分/MVP/推车抢车数）
+  string otherData = 2;   // 结算面板展示与历史战绩回看完整详情 JSON
+}
+message BattleGameOverResp {
+  ErrorCode code = 1;
+}
+
+// 服务端共识校验通过后广播最终结算与奖励结果推送
+message BattleSettlePush {
+  int64 battleId = 1;              // 持久化历史战绩唯一 ID
+  bool isTimeoutOver = 2;          // true=对局超时强制结束
+  bool isVictory = 3;              // 接收玩家本局是否胜利
+  int64 rewardCoin = 4;            // 本局获得金币
+  int32 rewardExp = 5;             // 本局获得英雄经验
+  repeated BagItem rewardItems = 6;// 本局掉落道具
+  string summaryData = 7;          // 最终共识结果摘要 JSON
+  string otherData = 8;            // 最终详情 JSON
+}
+
+// ==================== 4. 直播观战 ====================
+
+// 进入指定玩家的对局直播观战请求
+message LiveEnterReq {
+  int64 targetPlayerId = 1; // 主播玩家 ID（须正处于战斗中）
+}
+message LiveEnterResp {
+  ErrorCode code = 1;
+  RoomInfo room = 2;      // 观战房间阵容与当前帧号快照
+  int64 hostPlayerId = 3; // 所观战的主播玩家 ID
+}
+
+// 退出直播观战请求
+message LiveLeaveReq {
+}
+message LiveLeaveResp {
+  ErrorCode code = 1;
+}
+
+// 服务端每 1 秒批量推送直播观战帧
+message LiveFramePush {
+  repeated FrameBucket frames = 1;
+}
+
+// 服务端推送当前直播间观看粉丝人数变更
+message LiveViewerCountPush {
+  int32 liveFansCount = 1;
+}
+
+////////// 战斗与直播辅助结构 //////////
+
+message PlayerLoadPercent {
+  int64 playerId = 1;
+  int32 percent = 2;
+}
+
+message TeamBarrageInfo {
+  int64 playerId = 1;
+  int32 barrageCount = 2;
+}

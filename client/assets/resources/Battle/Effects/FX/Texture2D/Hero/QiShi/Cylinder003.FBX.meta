@@ -1,0 +1,78 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "c962fbfa-c2c6-4d6a-8744-bd58e61b64b1",
+  "files": [],
+  "subMetas": {
+    "dec11": {
+      "importer": "gltf-mesh",
+      "uuid": "c962fbfa-c2c6-4d6a-8744-bd58e61b64b1@dec11",
+      "displayName": "",
+      "id": "dec11",
+      "name": "Cylinder003.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 36
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "2d6b1": {
+      "importer": "gltf-scene",
+      "uuid": "c962fbfa-c2c6-4d6a-8744-bd58e61b64b1@2d6b1",
+      "displayName": "",
+      "id": "2d6b1",
+      "name": "Cylinder003.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "c962fbfa-c2c6-4d6a-8744-bd58e61b64b1@dec11"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "c962fbfa-c2c6-4d6a-8744-bd58e61b64b1@2d6b1"
+      ]
+    }
+  }
+}

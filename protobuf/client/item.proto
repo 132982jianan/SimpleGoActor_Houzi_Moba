@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb;clientpb";
+
+import "client/common.proto";
+import "client/error.proto";
+
+// 商城购买道具请求
+message ShopBuyReq {
+  int32 shopId = 1; // 商店页签 ID（1宝石 / 2竞技 / 3其他）
+  int32 itemId = 2; // 道具配置 ID
+  int32 count = 3;  // 购买数量
+}
+message ShopBuyResp {
+  ErrorCode code = 1;
+  int32 itemId = 2;   // 购买的道具 ID
+  int32 count = 3;    // 购买数量
+  int64 newCoin = 4;  // 扣款后最新金币余额
+}
+
+// 背包道具操作请求（当前支持出售道具换金币）
+message BagHandleReq {
+  int32 itemId = 1;             // 道具配置 ID
+  int32 count = 2;              // 操作数量
+  BagHandleType handleType = 3; // 操作类型（BAG_HANDLE_SELL）
+}
+message BagHandleResp {
+  ErrorCode code = 1;
+  int32 itemId = 2;      // 操作的道具 ID
+  int32 remainCount = 3; // 操作后背包剩余数量
+  int64 newCoin = 4;     // 最新金币余额
+}
